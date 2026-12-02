@@ -139,16 +139,18 @@ const BEST_KEY = "amcm-ideen-sprint-best";
      ===================================================================== */
   function drawItemShape(g, type) {
     g.save();
-    const glow = g.createRadialGradient(0, 0, 2, 0, 0, 20);
-    glow.addColorStop(0, "rgba(217,195,160,.35)"); glow.addColorStop(1, "rgba(217,195,160,0)");
-    g.fillStyle = glow; g.beginPath(); g.arc(0, 0, 20, 0, Math.PI * 2); g.fill();
+    // Dunkle Münze mit Goldrand: hebt jedes Symbol klar vom hellen Schnee ab
+    g.fillStyle = "rgba(176,143,100,.30)"; g.beginPath(); g.arc(0, 0, 20, 0, Math.PI * 2); g.fill();
+    g.fillStyle = C.bg; g.beginPath(); g.arc(0, 0, 17, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = C.gold; g.lineWidth = 2; g.stroke();
     if (type === "idee") {
       g.strokeStyle = C.goldSoft; g.lineWidth = 1.6; g.lineCap = "round";
       for (let i = 0; i < 7; i++) {
         const a = -Math.PI / 2 + (i - 3) * 0.42;
-        g.beginPath(); g.moveTo(Math.cos(a) * 12, -3 + Math.sin(a) * 12); g.lineTo(Math.cos(a) * 15.5, -3 + Math.sin(a) * 15.5); g.stroke();
+        g.beginPath(); g.moveTo(Math.cos(a) * 10.5, -2 + Math.sin(a) * 10.5); g.lineTo(Math.cos(a) * 13.5, -2 + Math.sin(a) * 13.5); g.stroke();
       }
-      g.fillStyle = C.goldSoft; g.beginPath(); g.arc(0, -3, 8.5, 0, Math.PI * 2); g.fill();
+      g.fillStyle = "#f3e3c3"; g.beginPath(); g.arc(0, -3, 8.5, 0, Math.PI * 2); g.fill();
+      g.fillStyle = "rgba(255,255,255,.85)"; g.beginPath(); g.arc(-3, -6, 2.4, 0, Math.PI * 2); g.fill();
       g.fillStyle = C.gold; roundRect(g, -4.5, 4, 9, 7, 2); g.fill();
       g.strokeStyle = C.goldDark; g.lineWidth = 1; g.beginPath(); g.moveTo(-4, 7); g.lineTo(4, 7); g.stroke();
     } else if (type === "prozess") {
@@ -479,7 +481,7 @@ const BEST_KEY = "amcm-ideen-sprint-best";
     const fade = Math.min(1, (SET.spawnZ + 2 - o.z) / 8);
     ctx.globalAlpha = Math.max(0, fade) * (o.hit ? .35 : 1);
     if (o.kind === "item") {
-      const s = (U * 0.75 * k) / 30, iy = y - (o.h + Math.sin(o.phase) * 0.08) * U * k;
+      const s = (U * 0.9 * k) / 30, iy = y - (o.h + Math.sin(o.phase) * 0.08) * U * k;
       ctx.fillStyle = "rgba(19,31,57,.12)";
       ctx.beginPath(); ctx.ellipse(x, y, 10 * s, 3 * s, 0, 0, Math.PI * 2); ctx.fill();
       ctx.save(); ctx.translate(x, iy); ctx.scale(s, s); drawItemShape(ctx, o.type); ctx.restore();
@@ -661,6 +663,11 @@ const BEST_KEY = "amcm-ideen-sprint-best";
   $("#btn-again").addEventListener("click", startGame);
   $("#btn-resume").addEventListener("click", resume);
 
+  // Handy quer gedreht: Spiel anhalten (der Hinweis aus drehen.js liegt dann darüber)
+  const landscape = window.matchMedia("(orientation: landscape) and (max-height: 500px) and (pointer: coarse)");
+  const onTurn = () => { if (landscape.matches) pause(); };
+  if (landscape.addEventListener) landscape.addEventListener("change", onTurn); else if (landscape.addListener) landscape.addListener(onTurn);
+
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) { pause(); stopLoop(); snow && snow.stop(); }
     else { startLoop(); snow && snow.start(); }
@@ -670,6 +677,12 @@ const BEST_KEY = "amcm-ideen-sprint-best";
   function onResize() { clearTimeout(rt); rt = setTimeout(() => { fit(); snow && snow.init(); snow && snow.start(); }, 120); }
   window.addEventListener("resize", onResize);
   window.addEventListener("orientationchange", onResize);
+  // iPhone: Browserleisten ändern die Höhe, ohne dass jeder Browser "resize" meldet
+  if (window.visualViewport) window.visualViewport.addEventListener("resize", onResize);
+  if (window.ResizeObserver) {
+    let rq = null;
+    new ResizeObserver(() => { cancelAnimationFrame(rq); rq = requestAnimationFrame(fit); }).observe(stage);
+  }
 
   /* ---------- Schnee (gemeinsam mit Karte und anderem Spiel) ---------- */
   let snow = null;

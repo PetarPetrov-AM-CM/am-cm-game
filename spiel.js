@@ -65,7 +65,7 @@ const GAME = {
     leaderboardTitle: "Deine Bestwerte",
     leaderboardHint: "Deine Ergebnisse bleiben nur auf diesem Gerät. Wir sehen sie nicht.",
     leaderboardEmpty: "Noch keine Runde gespielt. Dein erster Bestwert wartet.",
-    closing: "Frohe Weihnachten und danke für die Zusammenarbeit, \ndein AM Consulting & Managment Team",
+    closing: "Frohe Weihnachten und danke für die Zusammenarbeit, dein AM Consulting & Management Team",
     again: "Erneut spielen",
     toStart: "Zum Start",
     toMenu: "Zur Spielauswahl",

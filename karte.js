@@ -253,6 +253,7 @@ var IMAGES = {
 
   function openCard() {
     if (state !== 'closed') return;
+    fitOpenScale();   /* Grösse immer frisch messen: Browserleisten können sich seit dem Laden verändert haben */
     var t = timing();
     clear(cardTimers);
     endIntroText();
@@ -419,7 +420,7 @@ var IMAGES = {
     var s = Math.min(
       1.3,
       (app.clientWidth - 20) / cw,
-      (stage.clientHeight - 28) / (2 * ch)    /* Höhe inkl. Schweben */
+      (stage.clientHeight - 10) / (2 * ch)    /* offene Karte schwebt nicht mehr: fast die ganze Höhe nutzbar */
     );
     document.documentElement.style.setProperty('--open-scale', Math.max(0.5, s).toFixed(3));
   }
@@ -438,6 +439,10 @@ var IMAGES = {
   }
   window.addEventListener('resize', onResize);
   window.addEventListener('orientationchange', onResize);
+  /* iPhone: Ein- und Ausfahren der Browserleisten meldet nicht jeder Browser als "resize".
+     Darum zusätzlich das sichtbare Fenster und die Bühne selbst beobachten. */
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', onResize);
+  if (window.ResizeObserver) new ResizeObserver(function () { fitOpenScale(); }).observe(stage);
 
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) { snow.stop(); confetti.stop(); }
