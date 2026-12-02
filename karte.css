@@ -474,6 +474,10 @@ body { position: fixed; inset: 0; }
 
 /* ---------- Karte ---------- */
 .card-slide {
+  --card-w:  calc(var(--env-w) * 0.9 * var(--open-scale));
+  --card-h:  calc(var(--env-h) * 0.9 * var(--open-scale));
+  --fs-card: calc(var(--card-w) * 0.037);
+  --hat-h:   calc(var(--card-w) * 0.15);
   position: absolute;
   left: 50%;
   top: 50%;
@@ -495,11 +499,12 @@ body { position: fixed; inset: 0; }
 .card-center {
   position: absolute;
   inset: 0;
-  transform-origin: 50% 0;
+  transform-origin: 50% 50%;
+  transform: translateY(0) scale(calc(1 / var(--open-scale)));
   transition: transform var(--t-move) var(--ease-open) var(--c1);
 }
 .is-open .card-center {
-  transform: translateY(calc(var(--env-h) + var(--card-h) / 2)) scale(var(--open-scale));
+  transform: translateY(calc(var(--env-h) + var(--card-h) / 2)) scale(1);
   transition-delay: var(--d1);
 }
 

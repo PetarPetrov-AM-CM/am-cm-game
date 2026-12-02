@@ -413,16 +413,23 @@ var IMAGES = {
   /* ---------------------------------------------------------------
      GRÖSSE: offene Karte samt Daumenzone immer vollständig sichtbar
      --------------------------------------------------------------- */
-  function fitOpenScale() {
+function fitOpenScale() {
     var cw = scene.offsetWidth * 0.9;
     var ch = scene.offsetHeight * 0.9;
     if (!cw || !ch) return;
     var s = Math.min(
       1.3,
       (app.clientWidth - 20) / cw,
-      (stage.clientHeight - 10) / (2 * ch)    /* offene Karte schwebt nicht mehr: fast die ganze Höhe nutzbar */
+      (stage.clientHeight - 10) / (2 * ch)
     );
-    document.documentElement.style.setProperty('--open-scale', Math.max(0.5, s).toFixed(3));
+    var next = Math.max(0.5, s).toFixed(3);
+    var root = document.documentElement;
+    if (root.style.getPropertyValue('--open-scale') === next) return;
+    var cc = scene.querySelector('.card-center');
+    var instant = state !== 'opening' && state !== 'closing';
+    if (instant) cc.style.transition = 'none';
+    root.style.setProperty('--open-scale', next);
+    if (instant) { void cc.offsetWidth; cc.style.transition = ''; }
   }
 
   var lastW = 0, lastH = 0, resizeTimer = null;
