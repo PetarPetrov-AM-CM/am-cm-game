@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#131F39">
+<title>Ideen-Sprint – AM Consulting &amp; Management</title>
+<link rel="stylesheet" href="farben.css">
+<link rel="stylesheet" href="lauf.css">
+</head>
+<body>
+
+<!-- Schnee im Hintergrund (gleicher wie auf Karte und im anderen Spiel) -->
+<canvas class="snow" id="snow" aria-hidden="true"></canvas>
+
+<main class="run" id="app">
+
+  <!-- LOGO oben; führt zur Spielauswahl -->
+  <header class="brand">
+      <img src="logo-kopf.png" alt="AM Consulting &amp; Management" width="111" height="32">
+    </a>
+  </header>
+
+  <!-- Anzeige während des Spiels -->
+  <div class="hud" id="hud" aria-live="off">
+    <span class="hud__score"><b id="hud-score">0</b> <span data-t="points"></span></span>
+    <span class="hud__lives" id="hud-lives" aria-label=""></span>
+  </div>
+
+  <!-- Spielfeld -->
+  <div class="stage" id="stage">
+    <canvas id="game" aria-label="" role="img"></canvas>
+
+    <!-- START -->
+    <section class="overlay is-active" id="screen-start">
+      <div class="panel">
+        <p class="eyebrow" data-t="eyebrow"></p>
+        <h1><span data-t="titleA"></span><em data-t="titleB"></em></h1>
+        <p class="lead" data-t="intro"></p>
+        <ul class="legend" id="legend"></ul>
+        <p class="howto" data-t="howto"></p>
+        <p class="best" id="best-start"></p>
+        <button class="btn primary" id="btn-start" type="button" data-t="start"></button>
+        <a class="btn ghost" href="spiele.html" data-t="back"></a>
+      </div>
+    </section>
+
+    <!-- PAUSE -->
+    <section class="overlay" id="screen-pause">
+      <div class="panel panel--small">
+        <h2 data-t="pauseTitle"></h2>
+        <button class="btn primary" id="btn-resume" type="button" data-t="resume"></button>
+      </div>
+    </section>
+
+    <!-- ENDE -->
+    <section class="overlay" id="screen-over">
+      <div class="panel">
+        <p class="eyebrow" data-t="overEyebrow"></p>
+        <div class="score-big"><span id="over-score">0</span> <small data-t="points"></small></div>
+        <span class="badge" id="over-title"></span>
+        <p class="new-best" id="over-newbest" data-t="newBest" hidden></p>
+        <ul class="tally" id="over-tally"></ul>
+        <p class="comment" id="over-comment"></p>
+        <p class="best" id="over-best"></p>
+        <button class="btn primary" id="btn-again" type="button" data-t="again"></button>
+        <a class="btn ghost" href="spiele.html" data-t="back"></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script src="schnee.js"></script>
+<script src="lauf.js"></script>
+</body>
+</html>

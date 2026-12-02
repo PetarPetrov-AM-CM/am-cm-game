@@ -1,0 +1,194 @@
+/* spiel.css – Prompt Brain Game
+   Farben, Schriften und Hintergrund kommen aus farben.css (gemeinsam mit der Karte). */
+:root{
+  --radius:18px;
+  --brand-h:32px;      /* Höhe des Logos oben */
+  --brand-gap:16px;    /* Abstand unter dem Logo */
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  min-height:100dvh;color:var(--text);font-family:var(--sans);font-size:18px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overflow-x:hidden;
+  background:var(--backdrop),var(--bg);
+  background-attachment:fixed;
+}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+button:disabled{cursor:default}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* Schnee im Hintergrund (gleicher wie auf der Karte, siehe schnee.js) */
+.snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+
+#app{position:relative;z-index:1;max-width:480px;margin:0 auto;min-height:100dvh;
+  padding:calc(env(safe-area-inset-top) + 22px) 20px calc(env(safe-area-inset-bottom) + 26px)}
+.screen{display:none;flex-direction:column;min-height:calc(100dvh - 48px - var(--brand-h) - var(--brand-gap) - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+
+/* Logo oben auf jedem Bildschirm (wie auf der Karte); führt zurück zur Karte */
+.brand{display:flex;justify-content:center;height:var(--brand-h);margin-bottom:var(--brand-gap)}
+.brand a{display:block;border-radius:6px}
+.brand img{display:block;height:var(--brand-h);width:auto}
+.screen.active{display:flex;animation:rise .5s var(--ease)}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+.eyebrow{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600}
+h1,h2{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;line-height:1.08}
+h1{font-size:clamp(2.4rem,11vw,3.1rem);margin:.35rem 0 .2rem}
+h1 em{font-style:italic;color:var(--gold)}
+h2{font-size:clamp(1.9rem,8.5vw,2.4rem);margin:.3rem 0 .6rem}
+.lead{color:var(--muted);font-size:1.02rem}
+.rule{display:flex;align-items:center;gap:10px;color:var(--gold);margin:16px 0 18px;opacity:.85}
+.rule::before,.rule::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--line-strong),transparent)}
+.rule span{font-size:.7rem}
+
+/* Mütze (nur noch klein neben den Sprechblasen des Teufels) */
+.hat{display:block}
+
+/* Formular & Buttons */
+.field{margin-top:22px}
+.field label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:8px}
+.field input{width:100%;height:58px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.035);
+  color:var(--text);font:inherit;font-size:1.1rem;padding:0 16px;transition:border-color .2s,background .2s}
+.field input:focus{outline:none;border-color:var(--gold);background:rgba(176,143,100,.06)}
+.field input::placeholder{color:#6f7a94}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:58px;border-radius:14px;
+  font-size:1.08rem;font-weight:600;letter-spacing:.01em;transition:transform .15s var(--ease),background .2s,box-shadow .2s,opacity .2s}
+.btn:active:not(:disabled){transform:scale(.975)}
+.btn.primary{margin-top:16px;color:var(--bg);background:var(--btn-gold);box-shadow:var(--btn-gold-shadow)}
+a.btn{text-decoration:none}
+.btn.ghost{margin-top:10px;border:1px solid var(--line);color:var(--gold-soft);font-weight:500}
+
+/* Karten */
+.panel{margin-top:26px;border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 14px;background:rgba(24,38,74,.6)}
+.panel h3{font-family:var(--serif);font-weight:600;font-size:1.15rem;color:var(--gold-soft);margin-bottom:8px}
+.hint{font-size:.78rem;color:var(--muted);margin-top:10px}
+
+.board{list-style:none}
+.board li{display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:8px;padding:9px 4px;border-top:1px solid rgba(176,143,100,.1);font-size:.98rem}
+.board li:first-child{border-top:0}
+.board .rk{font-family:var(--serif);color:var(--gold);font-size:.95rem}
+.board .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.board .sc{font-variant-numeric:tabular-nums;font-weight:600}
+.board li.me{background:rgba(176,143,100,.1);border-radius:10px;padding-left:8px;padding-right:8px}
+.board li.empty{display:block;color:var(--muted);font-style:italic}
+
+/* Teufel */
+.devil{display:flex;align-items:flex-start;gap:12px;margin-top:auto;padding-top:22px}
+.devil .hat{width:46px;height:35px;flex:none;margin-top:4px}
+.bubble{position:relative;flex:1;font-family:var(--serif);font-style:italic;font-size:1.02rem;line-height:1.4;color:var(--gold-soft);
+  background:rgba(176,143,100,.08);border:1px solid rgba(176,143,100,.3);border-radius:4px 16px 16px 16px;padding:11px 14px;min-height:46px}
+.bubble.pop{animation:pop .4s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* Spielbildschirm */
+.hud{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:.8rem;color:var(--muted)}
+.hud b{color:var(--gold-soft);font-weight:600}
+.timer{height:4px;border-radius:4px;background:rgba(255,255,255,.07);margin:12px 0 20px;overflow:hidden}
+.timer-fill{height:100%;width:100%;transform-origin:left;background:linear-gradient(90deg,var(--navy-hi),var(--gold));transform:scaleX(0)}
+.timer.soft .timer-fill{opacity:.35}
+.timer.urgent .timer-fill{background:var(--bad)}
+
+#stage.enter{animation:rise .4s var(--ease)}
+.card{border-radius:var(--radius);background:linear-gradient(180deg,var(--card-hi),var(--card));border:1px solid var(--line);
+  padding:22px 20px;box-shadow:0 18px 40px -24px rgba(0,0,0,.9);transition:border-color .25s,box-shadow .25s,opacity .3s,transform .3s}
+.prompt{font-family:var(--serif);font-size:1.28rem;line-height:1.5;margin-top:10px}
+.prompt::before{content:"Prompt";display:block;font-family:var(--sans);font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.card.vanish{opacity:0;transform:scale(.97);filter:blur(4px)}
+.card.deal{animation:deal .35s var(--ease)}
+@keyframes deal{from{opacity:0;transform:translateX(24px) rotate(1.5deg)}to{opacity:1;transform:none}}
+.card.ok{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 18px 40px -20px rgba(176,143,100,.45)}
+.card.bad{border-color:var(--bad);box-shadow:0 0 0 1px var(--bad),0 18px 40px -20px rgba(208,80,94,.4)}
+
+.question{font-family:var(--serif);font-size:1.5rem;line-height:1.25;margin:4px 0 16px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.options .opt:last-child{grid-column:1/-1}
+.opt{min-height:74px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);text-align:left;padding:12px 14px;
+  display:flex;flex-direction:column;justify-content:center;transition:transform .15s var(--ease),border-color .2s,background .2s}
+.opt:active{transform:scale(.97)}
+
+/* Runde 1: Prompt und Antworten zusammen auf einem Bildschirm */
+.card.prompt.compact{padding:16px 18px}
+.question.small{font-size:1.2rem;margin:16px 0 10px}
+.options.compact .opt{min-height:58px;padding:8px 12px}
+.options.compact .opt strong{font-size:1rem}
+.options.compact .opt small{font-size:.76rem}
+.opt strong{font-size:1.1rem;font-weight:600}
+.opt small{color:var(--muted);font-size:.82rem}
+
+.verdict{margin-top:14px;font-size:1rem;color:var(--text);opacity:0;transform:translateY(4px);transition:opacity .3s,transform .3s}
+.verdict.show{opacity:1;transform:none}
+.verdict strong{color:var(--gold-soft)}
+.verdict.badv strong{color:#f0aab2}
+
+.seg{background:rgba(176,143,100,.1);border-radius:6px;padding:1px 5px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.tag{font-family:var(--sans);font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-right:5px;vertical-align:.18em}
+.missing{display:inline-block;margin-top:6px;font-family:var(--sans);font-size:.82rem;font-weight:600;color:#f3b8bf;border:1px dashed var(--bad);border-radius:8px;padding:3px 9px}
+
+.row-between{display:flex;justify-content:space-between;align-items:center}
+.streak{font-size:.8rem;font-weight:700;color:var(--gold);opacity:0;transition:opacity .3s}
+.streak.on{opacity:1;animation:pop .4s var(--ease)}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.choice{min-height:78px;border-radius:16px;font-size:1.2rem;font-weight:700;letter-spacing:.02em;transition:transform .12s var(--ease),opacity .2s,box-shadow .2s}
+.choice:active:not(:disabled){transform:scale(.96)}
+.choice.vague{border:1px solid rgba(247,247,247,.35);color:#F7F7F7;background:rgba(255,255,255,.05)}
+.choice.clear{color:var(--bg);background:var(--btn-gold)}
+.choice:disabled{opacity:.4}
+.choice.right,.choice.wrong{opacity:1}
+.choice.wrong{box-shadow:0 0 0 2px var(--bad)}
+.choice.right{box-shadow:0 0 0 2px var(--gold-soft)}
+
+.words{line-height:1.9}
+.word{font-family:var(--serif);font-size:1.22rem;padding:2px 4px;margin:0 -1px;border-radius:7px;
+  border-bottom:1px dashed rgba(176,143,100,.28);transition:background .2s,color .2s}
+.word:active:not(:disabled){background:rgba(176,143,100,.18)}
+.word.right{background:var(--gold);color:#131F39;border-color:transparent}
+.word.wrong{background:rgba(208,80,94,.3);color:#ffd6da;text-decoration:line-through;border-color:transparent}
+
+.result-strip{display:flex;justify-content:space-between;align-items:baseline;border:1px solid var(--line);border-radius:14px;
+  padding:12px 16px;margin-bottom:22px;background:rgba(176,143,100,.05)}
+.result-strip span{color:var(--muted);font-size:.9rem}
+.result-strip b{font-family:var(--serif);font-size:1.35rem;color:var(--gold-soft)}
+.result-strip b small{font-size:.85rem;color:var(--muted);font-family:var(--sans);font-weight:400}
+
+/* Endbildschirm */
+.score-big{font-family:var(--serif);font-size:5.2rem;line-height:1;color:var(--gold);margin-top:6px;font-variant-numeric:tabular-nums}
+.score-big small{font-size:1.3rem;color:var(--muted)}
+.title-badge{display:inline-block;margin-top:12px;padding:7px 16px;border-radius:999px;border:1px solid var(--line-strong);
+  font-family:var(--serif);font-size:1.25rem;color:var(--gold-soft);background:rgba(176,143,100,.12)}
+.nick{margin-top:10px;color:var(--muted)}
+.closing{margin-top:22px;font-family:var(--serif);font-style:italic;font-size:1.15rem;line-height:1.45;color:var(--text)}
+.breakdown{display:flex;gap:8px;margin-top:16px}
+.breakdown div{flex:1;border:1px solid var(--line);border-radius:12px;padding:8px 6px;text-align:center;font-size:.75rem;color:var(--muted)}
+.breakdown b{display:block;font-size:1.1rem;color:var(--text);font-variant-numeric:tabular-nums}
+.center{text-align:center;align-items:center}
+
+/* Zum Mitnehmen: 5 Zutaten eines guten Prompts */
+.takeaway{width:100%;text-align:left;margin-top:24px;border:1px solid var(--line-strong);border-radius:var(--radius);
+  padding:18px 18px 16px;background:linear-gradient(180deg,rgba(176,143,100,.12),rgba(176,143,100,.03))}
+.takeaway h3{font-family:var(--serif);font-weight:600;font-size:1.25rem;line-height:1.2;color:var(--gold-soft);margin:6px 0 10px}
+.ingredients{list-style:none}
+.ingredients li{display:flex;align-items:baseline;gap:12px;padding:9px 2px;border-top:1px solid rgba(176,143,100,.12)}
+.ingredients li:first-child{border-top:0}
+.ing-n{font-family:var(--serif);color:var(--gold);width:14px;flex:none}
+.ing-k{font-weight:600}
+.ing-q{margin-left:auto;color:var(--muted);font-size:.9rem;text-align:right}
+.ing-label{margin-top:14px;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.ing-example{margin-top:8px;padding:14px 14px 12px;border-radius:14px;border:1px solid var(--line);background:rgba(11,19,40,.45);
+  font-family:var(--serif);font-size:1.05rem;line-height:1.75}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+@media (min-width:600px){ #app{padding-top:48px} }
+
+/* Kleine Handys (z. B. 360 x 640): etwas kompakter, damit Weiter-Buttons sichtbar bleiben */
+@media (max-height:700px){
+  :root{--brand-h:24px;--brand-gap:12px}
+  #app{padding-top:calc(env(safe-area-inset-top) + 14px)}
+  .card{padding:18px 16px}
+  .prompt{font-size:1.12rem;line-height:1.45}
+  .question{font-size:1.3rem}
+  .words{line-height:1.75}
+  .word{font-size:1.1rem}
+  .verdict{font-size:.95rem}
+}

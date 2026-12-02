@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#131F39">
+<!-- Sicherheitsnetz: blockiert jede Netzwerkanfrage. Für ein echtes Backend "connect-src https://ihre-domain.ch" ergänzen. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Prompt Brain Game – AM Consulting &amp; Management</title>
+
+<link rel="stylesheet" href="farben.css">
+<link rel="stylesheet" href="spiel.css">
+</head>
+<body>
+
+<!-- Inline-SVG: Weihnachtsmütze mit kleinen Hörnern (wird per <use> wiederverwendet) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="g-hat" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#cfb08a"/><stop offset="1" stop-color="#8a6d47"/>
+    </linearGradient>
+    <linearGradient id="g-horn" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#5e4a30"/><stop offset="1" stop-color="#e3d2b6"/>
+    </linearGradient>
+    <symbol id="devil-hat" viewBox="0 0 120 80">
+      <path d="M34 66 C26 59 18 52 15 40 C22 47 31 50 42 54 Z" fill="url(#g-horn)"/>
+      <path d="M86 66 C94 59 102 52 105 40 C98 47 89 50 78 54 Z" fill="url(#g-horn)"/>
+      <path d="M35 62 C39 36 55 17 76 15 C88 14 97 18 99 26 C93 24 87 25 83 28 C87 40 88 52 87 62 Z" fill="url(#g-hat)"/>
+      <circle cx="99" cy="27" r="7" fill="#F7F7F7"/>
+      <rect x="27" y="57" width="66" height="15" rx="7.5" fill="#F7F7F7"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- Schnee: gleicher wie auf der Karte (schnee.js) -->
+<canvas class="snow" id="snow" aria-hidden="true"></canvas>
+
+<main id="app">
+
+  <!-- LOGO oben (wie auf der Karte). Ein Tipp darauf führt zur Spielauswahl. -->
+  <header class="brand">
+      <img src="logo-kopf.png" alt="AM Consulting &amp; Management" width="111" height="32">
+    </a>
+  </header>
+
+  <!-- START -->
+  <section id="screen-start" class="screen active">
+    <p class="eyebrow" data-text="eyebrow"></p>
+    <h1>Prompt <em>Brain</em> Game</h1>
+    <div class="rule"><span>✦</span></div>
+    <p class="lead" data-text="intro"></p>
+    <div class="field">
+      <label for="nick" data-text="nameLabel"></label>
+      <input id="nick" type="text" maxlength="20" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go">
+    </div>
+    <button id="btn-start" class="btn primary" type="button" data-text="start"></button>
+    <a class="btn ghost" href="spiele.html" data-text="toMenu"></a>
+    <div class="panel">
+      <h3 data-text="leaderboardTitle"></h3>
+      <ol class="board" id="board-start"></ol>
+      <p class="hint" data-text="leaderboardHint"></p>
+    </div>
+  </section>
+
+  <!-- RUNDEN-INTRO / ZWISCHENSTAND -->
+  <section id="screen-intro" class="screen">
+    <div id="intro-prev"></div>
+    <p class="eyebrow" id="intro-step"></p>
+    <h2 id="intro-title"></h2>
+    <p class="lead" id="intro-text"></p>
+    <button id="btn-go" class="btn primary" type="button">Runde starten</button>
+    <div class="devil">
+      <svg class="hat" aria-hidden="true"><use href="#devil-hat"/></svg>
+      <p class="bubble" id="intro-devil"></p>
+    </div>
+  </section>
+
+  <!-- SPIEL -->
+  <section id="screen-play" class="screen">
+    <div class="hud"><span id="hud-round"></span><span><b id="hud-step"></b> · <span id="hud-score"></span></span></div>
+    <div class="timer" id="timer"><div class="timer-fill" id="timer-fill"></div></div>
+    <div id="stage"></div>
+    <div class="devil">
+      <svg class="hat" aria-hidden="true"><use href="#devil-hat"/></svg>
+      <p class="bubble" id="devil-line" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- ENDE -->
+  <section id="screen-end" class="screen center">
+    <p class="eyebrow">Dein Ergebnis</p>
+    <div class="score-big"><span id="end-score">0</span><small> / 100</small></div>
+    <span class="title-badge" id="end-title"></span>
+    <p class="nick" id="end-nick"></p>
+    <div class="breakdown" id="end-breakdown"></div>
+    <!-- Zum Mitnehmen: Inhalt kommt aus GAME.takeaway (spiel.js) -->
+    <section class="takeaway" id="end-takeaway"></section>
+    <p class="closing" data-text="closing"></p>
+    <div class="devil" style="text-align:left;width:100%">
+      <svg class="hat" aria-hidden="true"><use href="#devil-hat"/></svg>
+      <p class="bubble" id="end-devil"></p>
+    </div>
+    <button id="btn-again" class="btn primary" type="button" data-text="again"></button>
+    <a class="btn ghost" href="spiele.html" data-text="toMenu"></a>
+    <div class="panel" style="width:100%;text-align:left">
+      <h3 data-text="leaderboardTitle"></h3>
+      <ol class="board" id="board-end"></ol>
+      <p class="hint" data-text="leaderboardHint"></p>
+    </div>
+  </section>
+</main>
+
+<script src="schnee.js"></script>
+<script src="spiel.js"></script>
+</body>
+</html>

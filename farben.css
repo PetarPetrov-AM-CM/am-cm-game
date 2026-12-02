@@ -1,0 +1,45 @@
+/* =====================================================================
+   farben.css – gemeinsame Design-Grundlage für Karte UND Spiel
+   Wird von index.html (Karte) und spiel.html (Spiel) zuerst geladen.
+   Farben, Schriften und Hintergrund nur HIER ändern: beide Seiten
+   übernehmen die Änderung automatisch.
+   ===================================================================== */
+:root {
+  /* --- Grundfarben --- */
+  --bg: #131F39;
+  --card: #18264a;
+  --card-hi: #1e2e57;
+  --navy-deep: #0b1328;
+  --navy-hi: #7f92bd;
+
+  /* --- Gold --- */
+  --gold: #B08F64;
+  --gold-soft: #d9c3a0;
+  --gold-btn: #c9ab82;                       /* obere Farbe des Button-Verlaufs */
+  --line: rgba(176, 143, 100, .22);
+  --line-strong: rgba(176, 143, 100, .5);
+
+  /* --- Text --- */
+  --text: #F7F7F7;
+  --muted: #a9b2c6;
+  --bad: #d0505e;
+
+  /* --- Papier (Innenseiten der Karte) --- */
+  --paper: #f4eee2;
+  --paper-text: #131F39;
+
+  /* --- Schriften --- */
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+
+  /* --- Gemeinsame Flächen --- */
+  /* Hintergrund: goldener Schein oben, dunkler unten (Verwendung: background: var(--backdrop), var(--bg)) */
+  --backdrop:
+    radial-gradient(120% 55% at 50% -12%, rgba(176, 143, 100, .16), transparent 62%),
+    radial-gradient(100% 70% at 50% 120%, rgba(11, 19, 40, .85), transparent 70%),
+    radial-gradient(90% 40% at 50% 112%, rgba(176, 143, 100, .09), transparent 70%);
+  /* Goldener Hauptbutton */
+  --btn-gold: linear-gradient(180deg, var(--gold-btn), var(--gold));
+  --btn-gold-shadow: 0 8px 28px -10px rgba(176, 143, 100, .6), inset 0 1px 0 rgba(255, 255, 255, .4);
+}
