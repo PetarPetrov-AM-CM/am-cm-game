@@ -55,7 +55,11 @@
   --env-h:      calc(var(--env-w) * 0.74);
   --card-w:     calc(var(--env-w) * 0.9);
   --card-h:     calc(var(--env-h) * 0.9);
-  --open-scale: 1.3;                              /* wird per JavaScript angepasst */
+  /* Offene Karte: Masse setzt karte.js passend zum Bildschirm (Breite = Button-Breite) */
+  --open-w:  288px;   /* Breite einer Kartenhälfte, offen */
+  --open-h:  213px;   /* Höhe einer Kartenhälfte, offen */
+  --open-k:  1;       /* Verkleinerung im Umschlag */
+  --open-fs: 11px;    /* Grundschrift innen: so gross wie möglich, ohne Überlauf */
   --fs-card:    calc(var(--card-w) * 0.037);      /* Grundschrift der Innenseiten */
   --hat-h:      calc(var(--card-w) * 0.15);       /* Höhe der Teufelsmütze */
   --sleigh-w:   min(42vw, 170px);                 /* Breite des Scherenschnitts */
@@ -474,10 +478,14 @@ body { position: fixed; inset: 0; }
 
 /* ---------- Karte ---------- */
 .card-slide {
-  --card-w:  calc(var(--env-w) * 0.9 * var(--open-scale));
-  --card-h:  calc(var(--env-h) * 0.9 * var(--open-scale));
-  --fs-card: calc(var(--card-w) * 0.037);
-  --hat-h:   calc(var(--card-w) * 0.15);
+  /* SCHARFER TEXT: Die Karte wird in ihrer Endgrösse (offen) aufgebaut und im
+     Umschlag verkleinert dargestellt. Offen steht sie dann bei scale(1), so wird
+     der Text in voller Auflösung gezeichnet (vorher: kleine Karte hochskaliert,
+     was auf manchen iPhones leicht unscharf aussah). */
+  --card-w:  var(--open-w);
+  --card-h:  var(--open-h);
+  --fs-card: var(--open-fs);
+  --hat-h:   min(calc(var(--card-w) * 0.13), calc(var(--card-h) * 0.2));
   position: absolute;
   left: 50%;
   top: 50%;
@@ -500,11 +508,11 @@ body { position: fixed; inset: 0; }
   position: absolute;
   inset: 0;
   transform-origin: 50% 50%;
-  transform: translateY(0) scale(calc(1 / var(--open-scale)));
+  transform: translateY(0) scale(var(--open-k));   /* im Umschlag: verkleinert */
   transition: transform var(--t-move) var(--ease-open) var(--c1);
 }
 .is-open .card-center {
-  transform: translateY(calc(var(--env-h) + var(--card-h) / 2)) scale(1);
+  transform: translateY(calc(var(--env-h) + var(--card-h) / 2)) scale(1);   /* offen: Originalgrösse */
   transition-delay: var(--d1);
 }
 
@@ -643,10 +651,10 @@ body { position: fixed; inset: 0; }
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: calc(var(--card-w) * .05) calc(var(--card-w) * .055);
+  padding: calc(var(--card-w) * .032) calc(var(--card-w) * .045);
   color: var(--paper-text);
   font-size: var(--fs-card);
-  line-height: 1.4;
+  line-height: 1.32;
   opacity: 0;
   transition: opacity .2s ease 0s;
 }
@@ -656,29 +664,29 @@ body { position: fixed; inset: 0; }
   transition: opacity .6s ease calc(var(--d2) + var(--t-open) * .45);
 }
 .letter p { margin: 0; text-wrap: pretty; }
-.letter p + p { margin-top: calc(var(--card-w) * .018); }
+.letter p + p { margin-top: .4em; }
 .letter__title {
   margin: 0;
   font-family: var(--serif);
   font-weight: 700;
-  font-size: calc(var(--card-w) * .055);
-  line-height: 1.2;
+  font-size: calc(var(--fs-card) * 1.3);
+  line-height: 1.15;
 }
 .letter__rule {
   flex-shrink: 0;
   width: 18%;
   height: 1.5px;
-  margin: calc(var(--card-w) * .022) 0;
+  margin: .5em 0;
   background: var(--gold);
 }
-.letter .letter__sign { margin-top: calc(var(--card-w) * .028); }
+.letter .letter__sign { margin-top: .55em; }
 .letter__intro { font-style: italic; }
 .letter .letter__quote {
-  margin: calc(var(--card-w) * .006) 0 calc(var(--card-w) * .02);
+  margin: .1em 0 .4em;
   font-family: var(--serif);
   font-style: italic;
-  font-size: calc(var(--card-w) * .045);
-  line-height: 1.28;
+  font-size: calc(var(--fs-card) * 1.12);
+  line-height: 1.22;
   color: #6e5434;   /* dunkles Gold, WCAG AA auf Papier */
 }
 .letter__sign strong { font-weight: 700; white-space: nowrap; }   /* Firmenname immer auf einer Zeile */
@@ -687,7 +695,7 @@ body { position: fixed; inset: 0; }
 .hat {
   position: absolute;
   bottom: 0;
-  left: 27%;
+  left: 20%;
   height: var(--hat-h);
   aspect-ratio: 120 / 80;
   transform-origin: 50% 100%;
@@ -707,18 +715,19 @@ body { position: fixed; inset: 0; }
 /* Sprechblase */
 .bubble {
   position: absolute;
-  left: 52%;
-  right: 6%;
-  bottom: calc(var(--card-w) * .03);
+  left: 45%;
+  right: 4%;
+  bottom: calc(var(--card-w) * .025);
   margin: 0;
-  padding: calc(var(--card-w) * .018) calc(var(--card-w) * .03);
+  padding: calc(var(--card-w) * .014) calc(var(--card-w) * .026);
   border: 1px solid rgba(176, 143, 100, .3);
   border-radius: 4px 16px 16px 16px;
   background: rgba(176, 143, 100, .08);
   font-family: var(--serif);
   font-style: italic;
-  font-size: calc(var(--card-w) * .034);
-  line-height: 1.3;
+  font-size: calc(var(--card-w) * .032);
+  line-height: 1.25;
+  text-wrap: balance;
   color: #6e5434;   /* dunkles Gold-soft, WCAG AA auf Papier */
   opacity: 0;
   transform: scale(.85);

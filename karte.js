@@ -413,23 +413,59 @@ var IMAGES = {
   /* ---------------------------------------------------------------
      GRÖSSE: offene Karte samt Daumenzone immer vollständig sichtbar
      --------------------------------------------------------------- */
-function fitOpenScale() {
-    var cw = scene.offsetWidth * 0.9;
-    var ch = scene.offsetHeight * 0.9;
-    if (!cw || !ch) return;
-    var s = Math.min(
-      1.3,
-      (app.clientWidth - 20) / cw,
-      (stage.clientHeight - 10) / (2 * ch)
-    );
-    var next = Math.max(0.5, s).toFixed(3);
-    var root = document.documentElement;
-    if (root.style.getPropertyValue('--open-scale') === next) return;
-    var cc = scene.querySelector('.card-center');
+  /* ---------------------------------------------------------------
+     OFFENE KARTE: so breit wie der Button, so hoch wie Platz ist,
+     Schrift so gross wie möglich, ohne dass etwas überläuft.
+     --------------------------------------------------------------- */
+  var cardSlide = scene.querySelector('.card-slide');
+  var cardCenter = scene.querySelector('.card-center');
+  var letterTop = scene.querySelector('.letter--top');
+  var letterBottom = scene.querySelector('.letter--bottom');
+  var hatEl = scene.querySelector('.hat');
+  var bubbleEl = scene.querySelector('.bubble');
+
+  function padY(el) { var cs = getComputedStyle(el); return parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom); }
+  function span(el) {
+    var kids = el.children; if (!kids.length) return 0;
+    var first = kids[0], last = kids[kids.length - 1];
+    var mt = parseFloat(getComputedStyle(first).marginTop) || 0;
+    return last.offsetTop + last.offsetHeight - first.offsetTop + mt;
+  }
+  function textFits() {
+    if (letterTop.scrollWidth > letterTop.clientWidth + 1 || letterBottom.scrollWidth > letterBottom.clientWidth + 1) return false;
+    // oben: Text muss über Mütze und Sprechblase enden
+    var last = letterTop.lastElementChild;
+    var topEnd = last.offsetTop + last.offsetHeight;
+    var limit = Math.min(hatEl.offsetTop, bubbleEl.offsetTop) - 6;
+    if (topEnd > limit) return false;
+    // unten: ganzer Text innerhalb der Seite
+    return span(letterBottom) <= letterBottom.clientHeight - padY(letterBottom) + 0.5;
+  }
+
+  function fitOpenScale() {
+    var w = Math.round(stage.clientWidth);                 /* = Breite des Buttons */
+    var hAvail = (stage.clientHeight - 10) / 2;            /* je Kartenhälfte */
+    var h = Math.round(Math.min(hAvail, w * 0.74));        /* nie höher als das Kartenformat */
+    if (w < 50 || h < 50) return;
+    var k = (scene.offsetWidth * 0.9) / w;                 /* Verkleinerung im Umschlag */
+
     var instant = state !== 'opening' && state !== 'closing';
-    if (instant) cc.style.transition = 'none';
-    root.style.setProperty('--open-scale', next);
-    if (instant) { void cc.offsetWidth; cc.style.transition = ''; }
+    if (instant) cardCenter.style.transition = 'none';
+    var root = document.documentElement.style;
+    root.setProperty('--open-w', w + 'px');
+    root.setProperty('--open-h', h + 'px');
+    root.setProperty('--open-k', k.toFixed(4));
+
+    /* grösste Schrift, die passt (Halbierungssuche) */
+    var lo = 8, hi = 22;
+    for (var i = 0; i < 9; i++) {
+      var mid = (lo + hi) / 2;
+      root.setProperty('--open-fs', mid.toFixed(2) + 'px');
+      if (textFits()) lo = mid; else hi = mid;
+    }
+    root.setProperty('--open-fs', (Math.floor(lo * 4) / 4).toFixed(2) + 'px');
+
+    if (instant) { void cardCenter.offsetWidth; cardCenter.style.transition = ''; }
   }
 
   var lastW = 0, lastH = 0, resizeTimer = null;
