@@ -28,7 +28,7 @@ var TEXTS = {
   topText2:     'Ihre Partnerschaft und Ihr Interesse sind für uns Antrieb, weiterhin mit Engagement, Innovationskraft und Weitblick an nachhaltigen Lösungen zu arbeiten.',
 
   /* Sprechblase der Teufelsmütze */
-  bubble:       'Der Weihnachtsmann hat Feierabend. Ab hier übernehme ich.',
+  bubble:       'Der Weihnachtsmann hat Feierabend.\nAb hier übernehme ich.',   /* \n = neue Zeile */
 
   /* Untere Innenseite */
   quoteIntro:   'Albert Einstein sagte einst:',
@@ -438,7 +438,8 @@ var IMAGES = {
 
   function fitOpenScale() {
     var w = Math.round(stage.clientWidth);                 /* = Breite des Buttons */
-    var hAvail = (stage.clientHeight - 10) / 2;            /* je Kartenhälfte */
+    var gap = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--card-gap')) || 18;
+    var hAvail = (stage.clientHeight - 2 * gap) / 2;       /* je Kartenhälfte; oben und unten gleicher Abstand */
     var h = Math.round(Math.min(hAvail, w * 0.74));        /* nie höher als das Kartenformat */
     if (w < 50 || h < 50) return;
     var k = (scene.offsetWidth * 0.9) / w;                 /* Verkleinerung im Umschlag */

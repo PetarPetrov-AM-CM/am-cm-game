@@ -31,7 +31,8 @@
   --t-pop:   0.75s;   /* e) Teufelsmütze stellt sich auf */
   --t-float: 4.5s;    /* Schweben */
   --t-logo:  1.4s;    /* Logo oben wird beim Öffnen langsam kleiner */
-  --logo-scale-closed: 1.55;  /* Logo-Grösse bei geschlossener Karte (1 = klein) */
+  --logo-scale-closed: 1.3;   /* Logo-Grösse bei geschlossener Karte (1 = Grösse bei offener Karte) */
+  --card-gap: 18px;           /* gleicher Abstand über und unter der offenen Karte */
   --ease-open:  cubic-bezier(.65, .05, .25, 1);
   --ease-slide: cubic-bezier(.3, 0, .2, 1);
 
@@ -285,7 +286,7 @@ body { position: fixed; inset: 0; }
 }
 .brand img {
   display: inline-block;
-  height: 32px;
+  height: 40px;
   width: auto;
   vertical-align: top;
   /* Gross bei geschlossener Karte, wird beim Öffnen langsam kleiner.
@@ -651,19 +652,19 @@ body { position: fixed; inset: 0; }
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: calc(var(--card-w) * .032) calc(var(--card-w) * .045);
+  padding: calc(var(--card-w) * .03) calc(var(--card-w) * .03);
   color: var(--paper-text);
   font-size: var(--fs-card);
   line-height: 1.32;
   opacity: 0;
   transition: opacity .2s ease 0s;
 }
-.letter--bottom { justify-content: center; }
+.letter--bottom { justify-content: flex-end; }   /* Text sitzt am unteren Kartenrand */
 .is-open .letter {
   opacity: 1;
   transition: opacity .6s ease calc(var(--d2) + var(--t-open) * .45);
 }
-.letter p { margin: 0; text-wrap: pretty; }
+.letter p { margin: 0; }   /* normale Zeilenumbrüche: Zeilen nutzen die volle Breite */
 .letter p + p { margin-top: .4em; }
 .letter__title {
   margin: 0;
@@ -692,7 +693,9 @@ body { position: fixed; inset: 0; }
 .letter__sign strong { font-weight: 700; white-space: nowrap; }   /* Firmenname immer auf einer Zeile */
 
 /* Teufelsmütze mit Sprechblase: eine kompakte Zeile unter dem Text */
-.letter--top { justify-content: center; }
+.letter--top { justify-content: flex-start; }
+.letter--top    { padding-top: calc(var(--card-w) * .05);    padding-bottom: calc(var(--card-w) * .025); }   /* gleicher, ruhiger Abstand zum Kartenrand */
+.letter--bottom { padding-bottom: calc(var(--card-w) * .05); padding-top: calc(var(--card-w) * .025); }    /* Text sitzt am oberen Kartenrand: oben und unten gleicher Abstand zum Rand */
 .mascot {
   display: flex;
   align-items: center;
@@ -727,17 +730,18 @@ body { position: fixed; inset: 0; }
 .bubble {
   position: relative;
   margin: 0;
-  max-width: 74%;
-  padding: .35em .8em;
+  max-width: calc(var(--card-w) * .76);   /* höchstens 76 % der Kartenbreite */
+  width: max-content;                     /* Kasten so breit wie der Text, kein Leerraum rechts */
+  padding: .35em .75em;
   border: 1px solid rgba(176, 143, 100, .3);
   border-radius: 4px 14px 14px 14px;
   background: rgba(176, 143, 100, .08);
   font-family: var(--serif);
   font-style: italic;
-  font-size: calc(var(--fs-card) * .88);
+  font-size: calc(var(--fs-card) * 1.02);
   line-height: 1.25;
   text-align: left;
-  text-wrap: balance;
+  white-space: pre-line;                  /* Zeilenumbruch aus TEXTS (\n) übernehmen */
   color: #6e5434;   /* dunkles Gold, WCAG AA auf Papier */
   opacity: 0;
   transform: scale(.85);
@@ -905,8 +909,8 @@ body { position: fixed; inset: 0; }
    ===================================================================== */
 @media (max-height: 700px) {
   .screen     { padding-top: calc(env(safe-area-inset-top, 0px) + 12px); }
-  .brand img  { height: 24px; }
-  :root       { --logo-scale-closed: 1.4; }
+  .brand img  { height: 30px; }
+  :root       { --logo-scale-closed: 1.3; --card-gap: 12px; }
   .play__title { font-size: 16px; }
   .play__sub  { font-size: 12px; margin: 4px 0 8px; }
   .btn        { min-height: 52px; }
