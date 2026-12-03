@@ -57,7 +57,7 @@ const GAME = {
   /* ---------- ALLGEMEINE TEXTE ---------------------------------------- */
   texts: {
     eyebrow: "Weihnachten 2026",   // Firmenname steht bereits im Logo oben
-    intro: "Drei kurze Runden, ein frecher Teufel als Spielleiter – und danach schreibst du bessere Prompts, ohne es gemerkt zu haben.",
+    intro: "Drei kurze Runden, ein frecher Teufel als Spielleiter, und danach schreibst du bessere Prompts, ohne es gemerkt zu haben.",
     nameLabel: "Dein Nickname",
     namePlaceholder: "z. B. Glühwein-Guru",
     defaultName: "Gast",
@@ -74,10 +74,10 @@ const GAME = {
 
   /* ---------- TEUFEL-KOMMENTARE ({n} = aktuelle Serie) ---------------- */
   devil: {
-    welcome: "Hallo. Ich bin heute dein Spielleiter. Keine Sorge – ich beisse nur bei vagen Prompts.",
+    welcome: "Hallo. Ich bin heute dein Spielleiter. Keine Sorge, ich beisse nur bei vagen Prompts.",
     correct: [
       "Verflixt. Richtig.",
-      "Treffer. Ich notiere mir das – mit Groll.",
+      "Treffer. Ich notiere mir das, mit Groll.",
       "Korrekt. Das ärgert mich mehr, als ich zugebe.",
       "Hm. Du bist gefährlich gut.",
       "Richtig. Hast du das geübt?"
@@ -111,7 +111,7 @@ const GAME = {
       devil: "Ein guter Prompt ist wie ein gutes Geschenk: Was nicht drin ist, fehlt.",
       go: "Lies genau. Irgendwo fehlt etwas." },
     { title: "Gut oder schlecht?",
-      text: "Sechs Prompts, je bis zu 30 Sekunden. Tippe „Klar“ oder „Schwammig“. Wer schnell ist, holt Bonuspunkte – und mehrere richtige Antworten in Folge geben einen Serien-Bonus.",
+      text: "Sechs Prompts, je bis zu 30 Sekunden. Tippe „Klar“ oder „Schwammig“. Wer schnell ist, holt Bonuspunkte und mehrere richtige Antworten in Folge geben einen Serien-Bonus.",
       devil: "Schwammige Prompts sind mein Lieblingsessen. Lass mich hungern.",
       go: "Schnell sein lohnt sich. Ich zähle mit." },
     { title: "Teufel im Detail",
@@ -194,7 +194,7 @@ const GAME = {
       { clear: true,  text: "Fasse den Quartalsbericht in 5 Stichpunkten für den Verwaltungsrat zusammen, Fokus auf Risiken.",
         why: "Länge, Publikum und Fokus sind definiert." },
       { clear: true,  text: "Schreib eine Absage an die Meier AG: höflich, max. 80 Wörter, Tür für 2027 offen lassen.",
-        why: "Empfänger, Ton, Länge und Ziel – alles da." },
+        why: "Empfänger, Ton, Länge und Ziel, alles da." },
       { clear: true,  text: "3 Betreffzeilen für den Newsletter an Bestandskunden, je unter 50 Zeichen, Thema: Preisanpassung ab März.",
         why: "Kurz, aber messbar und eindeutig." },
       { clear: true,  text: "Kürze diese E-Mail auf 3 Sätze. Inhalt und Anrede bleiben unverändert.",
@@ -208,13 +208,13 @@ const GAME = {
       { clear: false, text: "Mach die Offerte besser.",
         why: "Besser worin? Preis, Sprache, Struktur, Länge?" },
       { clear: false, text: "Schreib als Senior-Berater eine prägnante, wirkungsvolle Zusammenfassung des Workshops für alle Beteiligten.",
-        why: "Klingt kompetent – aber Länge, Zweck und Publikum bleiben offen." },
+        why: "Klingt kompetent, aber Länge, Zweck und Publikum bleiben offen." },
       { clear: false, text: "Erstelle eine moderne Einladung für unseren Anlass, die Lust auf mehr macht.",
         why: "Welcher Anlass, wann, für wen? „Modern“ ist kein Briefing." },
       { clear: false, text: "Optimiere die Präsentation für das Meeting nächste Woche.",
-        why: "Optimieren wofür – kürzer, überzeugender, schöner?" },
+        why: "Optimieren wofür, kürzer, überzeugender, schöner?" },
       { clear: false, text: "Fasse das Dokument zusammen, nicht zu lang und mit den wichtigen Punkten.",
-        why: "„Nicht zu lang“ und „wichtig“ – die KI entscheidet, du hoffst." }
+        why: "„Nicht zu lang“ und „wichtig“, die KI entscheidet, du hoffst." }
     ]
   },
 
@@ -230,7 +230,7 @@ const GAME = {
         why: "Für die KI heisst das alles zwischen morgen und Ostern. Besser: „bis Mittwoch, 10. Dezember“." },
       { text: "Fasse das Sitzungsprotokoll vom 4. November für die Geschäftsleitung kurz in Stichpunkten zusammen.",
         word: "kurz", decoys: ["Sitzungsprotokoll", "Geschäftsleitung", "Stichpunkten"],
-        why: "Kurz sind 3 Punkte – oder 12. Besser: „in maximal 5 Stichpunkten“." },
+        why: "Kurz sind 3 Punkte, oder 12. Besser: „in maximal 5 Stichpunkten“." },
       { text: "Lade 30 Stammkunden zum Apéro am 18. Dezember um 17 Uhr im Zunfthaus ein und wähle einen angemessenen Ton.",
         word: "angemessenen", decoys: ["Stammkunden", "Zunfthaus", "Ton"],
         why: "Angemessen für wen? Besser: „herzlich und leicht festlich“." },
