@@ -111,8 +111,8 @@ const GAME = {
       devil: "Ein guter Prompt ist wie ein gutes Geschenk: Was nicht drin ist, fehlt.",
       go: "Lies genau. Irgendwo fehlt etwas." },
     { title: "Gut oder schlecht?",
-      text: "Sechs Prompts, je bis zu 30 Sekunden. Tippe „Klar“ oder „Schwammig“. Wer schnell ist, holt Bonuspunkte und mehrere richtige Antworten in Folge geben einen Serien-Bonus.",
-      devil: "Schwammige Prompts sind mein Lieblingsessen. Lass mich hungern.",
+      text: "Sechs Prompts, je bis zu 30 Sekunden. Tippe „Klar“ oder „Unklar“. Wer schnell ist, holt Bonuspunkte und mehrere richtige Antworten in Folge geben einen Serien-Bonus.",
+      devil: "Unklare Prompts sind mein Lieblingsessen. Lass mich hungern.",
       go: "Schnell sein lohnt sich. Ich zähle mit." },
     { title: "Teufel im Detail",
       text: "In jedem Prompt sind vier Wörter golden markiert. Eines davon ist zu ungenau, sodass die KI raten muss. Tippe es an und bestätige – 30 Sekunden, ein Versuch.",
@@ -189,7 +189,7 @@ const GAME = {
      clear: true = klarer Prompt, false = vager Prompt. why = kurze Begründung.
      Es wird je zur Hälfte aus klaren und vagen Prompts gezogen.        */
   round2: {
-    labels: { clear: "Klar", vague: "Schwammig" },   // Beschriftung der zwei Buttons
+    labels: { clear: "Klar", vague: "Unklar" },   // Beschriftung der zwei Buttons
     prompts: [
       { clear: true,  text: "Fasse den Quartalsbericht in 5 Stichpunkten für den Verwaltungsrat zusammen, Fokus auf Risiken.",
         why: "Länge, Publikum und Fokus sind definiert." },
@@ -442,7 +442,7 @@ async function saveScore(name, score){
               h("span", { class: "streak" + (streak >= 2 ? " on" : ""), text: streak >= 2 ? `Serie ×${streak}` : "" })),
             card, h("div", { class: "choices" }, bV, bK), verdict);
 
-      function resolve(choice){ // true = Klar, false = Schwammig, null = Zeit um
+      function resolve(choice){ // true = Klar, false = Unklar, null = Zeit um
         if (answered) return; answered = true;
         const t = timer.stop();
         bV.disabled = bK.disabled = true;
