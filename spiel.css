@@ -137,11 +137,34 @@ a.btn{text-decoration:none}
 .choice.wrong{box-shadow:0 0 0 2px var(--bad)}
 .choice.right{box-shadow:0 0 0 2px var(--gold-soft)}
 
-.words{line-height:1.9}
+.words{line-height:2}
 .word{font-family:var(--serif);font-size:1.22rem;padding:2px 4px;margin:0 -1px;border-radius:7px;
   border-bottom:1px dashed rgba(176,143,100,.28);transition:background .2s,color .2s}
 .word:active:not(:disabled){background:rgba(176,143,100,.18)}
 .word.right{background:var(--gold);color:#131F39;border-color:transparent}
+
+/* Runde 3: vier golden markierte Wörter zum Antippen, Rest normaler Text */
+.plain{font-family:var(--serif);font-size:1.22rem}
+/* inline-block: jedes Wort-Kästchen bekommt seine eigene Zeilenhöhe, nichts überlappt */
+.word.cand{display:inline-block;vertical-align:baseline;line-height:1.3;
+  border:1px solid var(--line-strong);border-bottom-style:solid;background:rgba(176,143,100,.14);
+  padding:2px 9px 3px;margin:5px 0;color:var(--gold-soft);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.word.cand.sel{background:var(--gold-soft);color:var(--bg);border-color:var(--gold-soft)}
+.word.cand.right{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+.word.cand.wrong{background:rgba(208,80,94,.3);color:#ffd6da;border-color:var(--bad)}
+.word.cand.hint{animation:cand-pulse 1.1s var(--ease) 2}
+@keyframes cand-pulse{50%{background:rgba(176,143,100,.4);box-shadow:0 0 0 4px rgba(176,143,100,.25)}}
+.after .btn:disabled{opacity:.45}
+.after .btn.primary{margin-top:18px}
+
+/* Beispiel im Runden-Intro */
+.intro-example:empty{display:none}
+.intro-example{margin-top:16px;padding:12px 14px;border:1px dashed var(--line-strong);border-radius:14px;background:rgba(176,143,100,.05)}
+.ex-label{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.ex-line{margin-top:6px;font-family:var(--serif);font-size:1.05rem;line-height:1.5}
+.ex-line mark{background:rgba(208,80,94,.28);color:#ffd6da;border-radius:5px;padding:0 5px}
+.ex-better{margin-top:4px;font-size:.92rem;color:var(--muted)}
+.ex-better strong{color:var(--gold-soft);font-weight:600}
 .word.wrong{background:rgba(208,80,94,.3);color:#ffd6da;text-decoration:line-through;border-color:transparent}
 
 .result-strip{display:flex;justify-content:space-between;align-items:baseline;border:1px solid var(--line);border-radius:14px;

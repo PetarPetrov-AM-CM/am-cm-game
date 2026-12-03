@@ -115,9 +115,10 @@ const GAME = {
       devil: "Vage Prompts sind mein Lieblingsessen. Lass mich hungern.",
       go: "Schnell sein lohnt sich. Ich zähle mit." },
     { title: "Teufel im Detail",
-      text: "In jedem Prompt versteckt sich genau ein Wort, das die KI raten lässt. Tippe es an, 30 Sekunden, ein Versuch.",
+      text: "In jedem Prompt sind vier Wörter golden markiert. Eines davon ist zu ungenau, sodass die KI raten muss. Tippe es an und bestätige – 30 Sekunden, ein Versuch.",
+      example: { before: "Schreib Frau Huber, dass wir die Offerte", word: "bald", after: "zustellen.", better: "bis Freitag" },
       devil: "Endlich meine Runde. Ich wohne in genau solchen Wörtern.",
-      go: "Ein Wort. Ein Versuch. Viel Glück, nicht ernst gemeint." }
+      go: "Eines der markierten Wörter lässt die KI raten. Welches?" }
   ],
 
   /* ---------- RUNDE 1: "Was fehlt?" -----------------------------------
@@ -217,27 +218,29 @@ const GAME = {
   },
 
   /* ---------- RUNDE 3: "Teufel im Detail" -----------------------------
-     word = das problematische Wort; es muss genau einmal im Text vorkommen. */
+     word = das problematische Wort; es muss genau einmal im Text vorkommen.
+     decoys = drei weitere Wörter, die ebenfalls golden markiert werden
+     (je genau einmal im Text). Fehlen sie, wählt das Spiel selbst lange Wörter. */
   round3: {
     perGame: 3,
     prompts: [
       { text: "Schreib Frau Huber, dass wir ihr die Offerte über 40 Beratungsstunden à CHF 180 bald zustellen.",
-        word: "bald",
+        word: "bald", decoys: ["Offerte", "Beratungsstunden", "zustellen"],
         why: "Für die KI heisst das alles zwischen morgen und Ostern. Besser: „bis Mittwoch, 10. Dezember“." },
       { text: "Fasse das Sitzungsprotokoll vom 4. November für die Geschäftsleitung kurz in Stichpunkten zusammen.",
-        word: "kurz",
+        word: "kurz", decoys: ["Sitzungsprotokoll", "Geschäftsleitung", "Stichpunkten"],
         why: "Kurz sind 3 Punkte, oder 12. Besser: „in maximal 5 Stichpunkten“." },
       { text: "Lade 30 Stammkunden zum Apéro am 18. Dezember um 17 Uhr im Zunfthaus ein und wähle einen angemessenen Ton.",
-        word: "angemessenen",
+        word: "angemessenen", decoys: ["Stammkunden", "Zunfthaus", "Ton"],
         why: "Angemessen für wen? Besser: „herzlich und leicht festlich“." },
       { text: "Wähle aus den drei Lieferanten-Offerten die beste aus und begründe die Wahl in drei Sätzen.",
-        word: "beste",
+        word: "beste", decoys: ["Lieferanten-Offerten", "begründe", "Sätzen"],
         why: "Am günstigsten, am schnellsten, am zuverlässigsten? Ohne Kriterium würfelt die KI." },
       { text: "Erinnere Herrn Brunner per E-Mail an die Rechnung Nr. 2048 über CHF 3'400 und nenne die üblichen Konditionen.",
-        word: "üblichen",
+        word: "üblichen", decoys: ["E-Mail", "Rechnung", "Konditionen"],
         why: "Die KI kennt deine Konditionen nicht. Besser: „zahlbar innert 30 Tagen netto“." },
       { text: "Bereite für die Verwaltungsratssitzung vom 9. Januar eine Präsentation mit einigen Folien zum Budget 2027 vor.",
-        word: "einigen",
+        word: "einigen", decoys: ["Verwaltungsratssitzung", "Präsentation", "Budget"],
         why: "Drei Folien oder dreissig? Besser: „mit 6 Folien“." }
     ]
   }
@@ -476,25 +479,51 @@ async function saveScore(name, score){
       if (i >= list.length) return finishRound(2, raw, rawMax);
       const p = list[i]; setHud(2, i, list.length);
       const tokens = p.text.split(/\s+/);
-      const target = tokens.findIndex(t => norm(t) === norm(p.word));
-      let answered = false;
+      const find = w => tokens.findIndex(t => norm(t) === norm(w));
+      const target = find(p.word);
+      // vier markierte Wörter: das gesuchte + drei Ablenkungen
+      let cands = (p.decoys || []).map(find).filter(x => x >= 0 && x !== target);
+      if (cands.length < 3){
+        const extra = tokens.map((t, idx) => idx).filter(idx => idx !== target && !cands.includes(idx) && norm(tokens[idx]).length > 4);
+        cands = cands.concat(shuffle(extra)).slice(0, 3);
+      }
+      const marked = new Set([target, ...cands.slice(0, 3)]);
+      let answered = false, chosen = null;
+
       const card = h("div", { class: "card prompt words" });
-      const btns = tokens.map((tok, idx) => {
-        const b = h("button", { class: "word", type: "button", onclick: () => resolve(idx) }, tok);
-        card.append(b, " ");
-        return b;
+      const btns = [];
+      tokens.forEach((tok, idx) => {
+        if (marked.has(idx)){
+          const b = h("button", { class: "word cand" + (i === 0 ? " hint" : ""), type: "button", onclick: () => choose(idx) }, tok);
+          btns[idx] = b; card.append(b, " ");
+        } else {
+          card.append(h("span", { class: "plain", text: tok }), " ");
+        }
       });
-      const after = h("div");
-      stage(h("p", { class: "eyebrow", text: "Welches Wort lässt die KI raten?" }), card, after);
+      const confirm = h("button", { class: "btn primary", type: "button", disabled: "", onclick: () => resolve(chosen) }, "Wort auswählen");
+      const after = h("div", { class: "after" }, confirm);
+      stage(h("p", { class: "eyebrow", text: "Tippe ein markiertes Wort an" }),
+            h("p", { class: "question small", text: "Welches Wort ist zu ungenau?" }),
+            card, after);
+
+      function choose(idx){
+        if (answered) return;
+        chosen = idx;
+        btns.forEach(b => b && b.classList.remove("sel", "hint"));
+        btns[idx].classList.add("sel");
+        confirm.disabled = false;
+        confirm.textContent = `„${tokens[idx].replace(/^[^\p{L}\d]+|[^\p{L}\d]+$/gu, "")}“ prüfen`;
+        reveal(confirm);
+      }
 
       function resolve(idx){
         if (answered) return; answered = true;
         const t = timer.stop();
-        btns.forEach(b => b.disabled = true);
+        btns.forEach(b => b && (b.disabled = true, b.classList.remove("hint")));
         const ok = idx === target;
         if (ok) raw += cfg.base + cfg.speedBonus * speedFactor(t, cfg.graceMs, cfg.limitMs);
-        if (btns[target]) btns[target].classList.add("right");
-        if (idx !== null && !ok) btns[idx].classList.add("wrong");
+        if (btns[target]) { btns[target].classList.remove("sel"); btns[target].classList.add("right"); }
+        if (idx !== null && !ok) { btns[idx].classList.remove("sel"); btns[idx].classList.add("wrong"); }
         card.classList.add(ok ? "ok" : "bad");
         const nextBtn = h("button", { class: "btn primary", type: "button", onclick: () => { i++; next(); } },
             i + 1 < list.length ? "Nächster Prompt" : "Zum Ergebnis");
@@ -505,7 +534,7 @@ async function saveScore(name, score){
         idleTimer();
         say(idx === null ? pick(D.timeout) : ok ? pick(D.correct) : pick(D.wrong));
       }
-      startTimer(cfg.limitMs, () => resolve(null));
+      startTimer(cfg.limitMs, () => resolve(chosen === null ? null : chosen));
     };
     next();
   }
@@ -536,6 +565,12 @@ async function saveScore(name, score){
     $("#intro-step").textContent = `Runde ${r + 1} von ${ROUNDS.length}`;
     $("#intro-title").textContent = GAME.rounds[r].title;
     $("#intro-text").textContent = GAME.rounds[r].text;
+    const ex = GAME.rounds[r].example, exBox = $("#intro-example");
+    exBox.replaceChildren();
+    if (ex) exBox.append(
+      h("p", { class: "ex-label", text: "Beispiel" }),
+      h("p", { class: "ex-line" }, `„${ex.before} `, h("mark", { text: ex.word }), ` ${ex.after}“`),
+      h("p", { class: "ex-better" }, "Besser: ", h("strong", { text: `„${ex.better}“` })));
     $("#btn-go").onclick = () => ROUNDS[r]();
     show("intro");
     say(devilText, $("#intro-devil"));
@@ -624,6 +659,10 @@ async function saveScore(name, score){
   GAME.round3.prompts.forEach(p => {
     const n = p.text.split(/\s+/).filter(t => norm(t) === norm(p.word)).length;
     if (n !== 1) console.warn(`Runde 3: Wort „${p.word}“ kommt ${n}× vor in: ${p.text}`);
+    (p.decoys || []).forEach(d => {
+      const m = p.text.split(/\s+/).filter(t => norm(t) === norm(d)).length;
+      if (m !== 1) console.warn(`Runde 3: Ablenk-Wort „${d}“ kommt ${m}× vor in: ${p.text}`);
+    });
   });
 
   // Schnee: gleicher wie auf der Karte (schnee.js)
