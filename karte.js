@@ -421,8 +421,6 @@ var IMAGES = {
   var cardCenter = scene.querySelector('.card-center');
   var letterTop = scene.querySelector('.letter--top');
   var letterBottom = scene.querySelector('.letter--bottom');
-  var hatEl = scene.querySelector('.hat');
-  var bubbleEl = scene.querySelector('.bubble');
 
   function padY(el) { var cs = getComputedStyle(el); return parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom); }
   function span(el) {
@@ -433,13 +431,9 @@ var IMAGES = {
   }
   function textFits() {
     if (letterTop.scrollWidth > letterTop.clientWidth + 1 || letterBottom.scrollWidth > letterBottom.clientWidth + 1) return false;
-    // oben: Text muss über Mütze und Sprechblase enden
-    var last = letterTop.lastElementChild;
-    var topEnd = last.offsetTop + last.offsetHeight;
-    var limit = Math.min(hatEl.offsetTop, bubbleEl.offsetTop) - 6;
-    if (topEnd > limit) return false;
-    // unten: ganzer Text innerhalb der Seite
-    return span(letterBottom) <= letterBottom.clientHeight - padY(letterBottom) + 0.5;
+    // beide Seiten: ganzer Inhalt (oben inkl. Mütze und Sprechblase) innerhalb der Seite
+    return span(letterTop) <= letterTop.clientHeight - padY(letterTop) + 0.5 &&
+           span(letterBottom) <= letterBottom.clientHeight - padY(letterBottom) + 0.5;
   }
 
   function fitOpenScale() {

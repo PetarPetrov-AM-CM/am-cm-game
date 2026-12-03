@@ -485,7 +485,7 @@ body { position: fixed; inset: 0; }
   --card-w:  var(--open-w);
   --card-h:  var(--open-h);
   --fs-card: var(--open-fs);
-  --hat-h:   min(calc(var(--card-w) * 0.13), calc(var(--card-h) * 0.2));
+  --hat-h:   calc(var(--fs-card) * 2.4);   /* Mütze wächst mit der Schrift */
   position: absolute;
   left: 50%;
   top: 50%;
@@ -691,13 +691,24 @@ body { position: fixed; inset: 0; }
 }
 .letter__sign strong { font-weight: 700; white-space: nowrap; }   /* Firmenname immer auf einer Zeile */
 
-/* Teufelsmütze an der Falz */
-.hat {
-  position: absolute;
-  bottom: 0;
-  left: 20%;
+/* Teufelsmütze mit Sprechblase: eine kompakte Zeile unter dem Text */
+.letter--top { justify-content: center; }
+.mascot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6em;
+  margin-top: .6em;
+}
+.hat-wrap {
+  position: relative;
+  flex: none;
   height: var(--hat-h);
   aspect-ratio: 120 / 80;
+}
+.hat {
+  position: absolute;
+  inset: 0;
   transform-origin: 50% 100%;
   transform: perspective(500px) rotateX(80deg);
   opacity: 0;
@@ -714,24 +725,23 @@ body { position: fixed; inset: 0; }
 
 /* Sprechblase */
 .bubble {
-  position: absolute;
-  left: 45%;
-  right: 4%;
-  bottom: calc(var(--card-w) * .025);
+  position: relative;
   margin: 0;
-  padding: calc(var(--card-w) * .014) calc(var(--card-w) * .026);
+  max-width: 74%;
+  padding: .35em .8em;
   border: 1px solid rgba(176, 143, 100, .3);
-  border-radius: 4px 16px 16px 16px;
+  border-radius: 4px 14px 14px 14px;
   background: rgba(176, 143, 100, .08);
   font-family: var(--serif);
   font-style: italic;
-  font-size: calc(var(--card-w) * .032);
+  font-size: calc(var(--fs-card) * .88);
   line-height: 1.25;
+  text-align: left;
   text-wrap: balance;
-  color: #6e5434;   /* dunkles Gold-soft, WCAG AA auf Papier */
+  color: #6e5434;   /* dunkles Gold, WCAG AA auf Papier */
   opacity: 0;
   transform: scale(.85);
-  transform-origin: 0 0;
+  transform-origin: 0 50%;
   transition: opacity .15s ease, transform .15s ease;
 }
 .is-open .bubble {
@@ -742,12 +752,15 @@ body { position: fixed; inset: 0; }
     transform .35s var(--ease) calc(var(--d-pop) + var(--t-pop) * .6);
 }
 
+/* Zwei kleine Funkelsterne direkt an der Mütze */
 .sparkle {
   position: absolute;
   color: var(--gold);
   opacity: 0;
   transition: opacity .2s ease;
 }
+.sparkle--1 { width: 7px; left: -9px; top: 6%; }
+.sparkle--2 { width: 6px; right: -5px; top: -12%; }
 .is-open .sparkle {
   opacity: 1;
   transition: opacity .5s ease calc(var(--d-pop) + .3s);
