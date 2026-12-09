@@ -46,11 +46,12 @@
 
 /* =====================================================================
    Hinweis im Querformat (Element kommt aus drehen.js)
-   Nur auf Handys (Touch) im Querformat mit wenig Höhe.
+   Nur auf Handys, wenn das GERÄT quer liegt. drehen.js setzt dann die Klasse
+   "is-quer" auf <html>. Nicht per Fenstergrösse: Auf Android macht die offene
+   Tastatur (z. B. beim Nickname) das Fenster breiter als hoch, das ist kein Querformat.
    ===================================================================== */
 .rotate-hint { display: none; }
-@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
-  .rotate-hint {
+html.is-quer .rotate-hint {
     position: fixed;
     inset: 0;
     z-index: 9999;
@@ -64,11 +65,10 @@
     color: var(--text);
     background: var(--backdrop), var(--bg);
     font-family: var(--sans);
-  }
-  .rotate-hint__icon { width: 64px; height: 64px; color: var(--gold); margin-bottom: 8px; animation: rotate-hint 2.4s var(--ease) infinite; }
-  .rotate-hint__title { margin: 0; font-family: var(--serif); font-size: 24px; font-weight: 600; color: var(--gold-soft); }
-  .rotate-hint__text { margin: 0; max-width: 360px; font-size: 15px; line-height: 1.4; color: var(--muted); }
 }
+html.is-quer .rotate-hint__icon { width: 64px; height: 64px; color: var(--gold); margin-bottom: 8px; animation: rotate-hint 2.4s var(--ease) infinite; }
+html.is-quer .rotate-hint__title { margin: 0; font-family: var(--serif); font-size: 24px; font-weight: 600; color: var(--gold-soft); }
+html.is-quer .rotate-hint__text { margin: 0; max-width: 360px; font-size: 15px; line-height: 1.4; color: var(--muted); }
 @keyframes rotate-hint {
   0%, 30%   { transform: rotate(-90deg); }
   60%, 100% { transform: rotate(0deg); }

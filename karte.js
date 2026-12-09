@@ -4,45 +4,45 @@
 
 /* =====================================================================
    TEXTE – alle sichtbaren Texte an einer Stelle (ss statt ß)
-   Kartentext in Sie-Form (Wortlaut der gedruckten Karte), übrige Seite in du-Form.
+   Alle Texte in Sie-Form.
    ===================================================================== */
 var TEXTS = {
   /* Marke (wird per CSS in Grossbuchstaben dargestellt) */
   brand:        'AM Consulting & Management',
 
   /* Intro */
-  intro1:       'Pssst … der Weihnachtsmann war da.',
-  intro2:       'Er hat Post für dich dagelassen.',
+  intro1:       'Pssst … der Samichlaus war da.',
+  intro2:       'Er hat Post für Sie dagelassen.',
 
   /* Umschlag */
-  envelopeTo:   'Für dich',
-  hintOpen:     'Tippe auf den Umschlag, um die Karte zu öffnen.',
-  hintOpenSub:  'oder wische nach oben',
+  envelopeTo:   'Für Sie',
+  hintOpen:     'Tippen Sie auf den Umschlag, um die Karte zu öffnen.',
+  hintOpenSub:  'oder wischen Sie nach oben',
 
   /* Kartenvorderseite */
-  frontTitle:   'Frohe Weihnachten',
+  frontTitle:   'Frohe Festtage',
 
   /* Obere Innenseite */
-  topTitle:     'Ein bewegtes Jahr geht zu Ende',
-  topText1:     'Vielen Dank für Ihr Vertrauen und die gute Zusammenarbeit.',
-  topText2:     'Ihre Partnerschaft und Ihr Interesse sind für uns Antrieb, weiterhin mit Engagement, Innovationskraft und Weitblick an nachhaltigen Lösungen zu arbeiten.',
+  topTitle:     'Ein ereignisreiches Jahr geht zu Ende',
+  topText1:     'Herzlichen Dank für Ihr Vertrauen und die wertvolle Zusammenarbeit.',
+  topText2:     'Gemeinsam mit Ihnen durften wir Neues anstossen, Bewährtes weiterentwickeln und Lösungen schaffen, die über den Tag hinaus Bestand haben.',
 
   /* Sprechblase der Teufelsmütze */
-  bubble:       'Der Weihnachtsmann hat Feierabend.\nAb hier übernehme ich.',   /* \n = neue Zeile */
+  bubble:       'Der Samichlaus hat Feierabend.\nAb hier übernehme ich.',   /* \n = neue Zeile */
 
   /* Untere Innenseite */
-  quoteIntro:   'Albert Einstein sagte einst:',
-  quote:        '„Nichts kann existieren ohne Ordnung, nichts kann entstehen ohne Chaos.“',
-  bottomText:   'In diesem Sinne und als Dankeschön legen wir Ihnen einen Vide-poche bei, ein Symbol für Ordnung und Raum für neue Ideen.',
-  wishes:       'Wir wünschen Ihnen ein inspirierendes, erfolgreiches neues Jahr.',
+  quoteIntro:   'Seneca schrieb einst:',
+  quote:        '„Es ist nicht wenig Zeit, die wir haben, sondern viel Zeit, die wir nicht nutzen.“',
+  bottomText:   'In diesem Sinne freuen wir uns darauf, die Zeit im neuen Jahr gemeinsam mit Ihnen gut zu nutzen, mit Klarheit und frischen Ideen.',
+  wishes:       'Wir wünschen Ihnen erholsame Feiertage und ein gesundes, erfolgreiches 2027.',
   signGreeting: 'Herzliche Grüsse',
   signName:     'AM Consulting & Management Team',
 
   /* Daumenzone unter der offenen Karte */
-  playTitle:    'Dein Geschenk: zwei kleine Spiele',
+  playTitle:    'Ihr Geschenk: zwei kleine Spiele',
   playSub:      'Ein Denkspiel über gute KI-Prompts und ein Lauf durch die Weihnachtsnacht. Ohne Anmeldung.',
   playButton:   'Jetzt spielen',
-  hintClose:    'Tippe auf die Karte, um sie wieder zu schliessen.',
+  hintClose:    'Tippen Sie auf die Karte, um sie wieder zu schliessen.',
 
   /* Footer */
   footerNote:   'Kein Tracking · Keine Anmeldung',
@@ -66,7 +66,7 @@ var IMAGES = {
   front:        '',   /* Kartenvorderseite          */
   insideTop:    '',   /* Obere Innenseite           */
   insideBottom: '',   /* Untere Innenseite          */
-  sleigh:       ''    /* Weihnachtsmann-Silhouette  */
+  sleigh:       ''    /* Samichlaus-Silhouette      */
 };
 
 (function () {

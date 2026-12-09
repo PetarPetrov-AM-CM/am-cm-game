@@ -1,18 +1,18 @@
 /* =====================================================================
    lauf.js – Ideen-Sprint: 3D-Runner für das Handy (wie Subway Surfers)
-   Der Weihnachtsmann läuft in den Bildschirm hinein, wechselt zwischen
+   Der Samichlaus läuft in den Bildschirm hinein, wechselt zwischen
    drei Spuren, springt über Bürokratie und Deadlines und sammelt Ideen,
    Prozesse, Wachstum und Nachhaltigkeit.
    Oben: Texte und Einstellungen (nur hier editieren). Unten: Spiellogik.
    ===================================================================== */
 
-/* ---------- TEXTE (du-Form, ss statt ß) ---------- */
+/* ---------- TEXTE (Sie-Form, ss statt ß) ---------- */
 const TEXTS = {
   eyebrow: "Weihnachten 2026",
   titleA: "Ideen-",
   titleB: "Sprint",
-  intro: "Der Weihnachtsmann hat noch einen Auftrag: Sammle unterwegs alles, was ein gutes neues Jahr braucht.",
-  howto: "Wische nach links oder rechts, um die Spur zu wechseln. Tippe oder wische nach oben, um zu springen.",
+  intro: "Der Samichlaus hat noch einen Auftrag: Sammeln Sie unterwegs alles, was ein gutes neues Jahr braucht.",
+  howto: "Wischen Sie nach links oder rechts, um die Spur zu wechseln. Tippen oder wischen Sie nach oben, um zu springen.",
   start: "Los geht's",
   points: "Punkte",
   lives: "Leben",
@@ -21,12 +21,12 @@ const TEXTS = {
   resume: "Weiter",
   overEyebrow: "Feierabend",
   newBest: "Neuer Bestwert!",
-  bestLabel: "Dein Bestwert",
+  bestLabel: "Ihr Bestwert",
   again: "Nochmal spielen",
   back: "Zur Spielauswahl",
   jumpOver: "überspringen",
   dodge: "ausweichen",
-  canvasLabel: "Spielfeld: Der Weihnachtsmann läuft auf drei Spuren in die Tiefe."
+  canvasLabel: "Spielfeld: Der Samichlaus läuft auf drei Spuren in die Tiefe."
 };
 
 /* ---------- SAMMELOBJEKTE (weight = wie oft sie vorkommen) ---------- */
@@ -47,14 +47,14 @@ const OBSTACLES = {
 /* ---------- TITEL NACH PUNKTEN ---------- */
 const RANKS = [
   { min: 1500, title: "Ideen-Meister", comment: "Mit so viel Schwung startet 2027 garantiert gut." },
-  { min: 600,  title: "Ideen-Profi",   comment: "Starke Runde. Der Weihnachtsmann ist beeindruckt." },
+  { min: 600,  title: "Ideen-Profi",   comment: "Starke Runde. Der Samichlaus ist beeindruckt." },
   { min: 0,    title: "Ideen-Sammler", comment: "Jede gute Idee zählt. Noch eine Runde?" }
 ];
 
 /* ---------- EINSTELLUNGEN (Spielgefühl) ---------- */
 const SET = {
   horizon: 0.30,        // Horizont (Anteil der Spielfeldhöhe)
-  base: 0.80,           // Füsse des Weihnachtsmanns (Anteil der Höhe)
+  base: 0.80,           // Füsse des Samichlaus (Anteil der Höhe)
   laneWidth: 0.27,      // Spurabstand vorne (Anteil der Breite)
   depth: 8,             // Perspektive: kleiner = stärker
   spawnZ: 46,           // Entfernung, in der neue Dinge erscheinen (Meter)
@@ -217,7 +217,7 @@ const BEST_KEY = "amcm-ideen-sprint-best";
     g.restore();
   }
 
-  /* Weihnachtsmann von hinten; Ursprung = Füsse; k = Massstab (Pixel pro Meter / 50) */
+  /* Samichlaus von hinten; Ursprung = Füsse; k = Massstab (Pixel pro Meter / 50) */
   function drawSanta(x, y, k, t, inAir, tilt) {
     ctx.save();
     ctx.translate(x, y); ctx.rotate(tilt); ctx.scale(k, k);
@@ -501,11 +501,11 @@ const BEST_KEY = "amcm-ideen-sprint-best";
 
     drawScene();
 
-    // Objekte hinter dem Weihnachtsmann (weiter weg), von hinten nach vorne
+    // Objekte hinter dem Samichlaus (weiter weg), von hinten nach vorne
     const sorted = objects.slice().sort((a, b) => b.z - a.z);
     sorted.forEach(o => { if (o.z >= 0) drawObject(o); });
 
-    // Weihnachtsmann mit Schatten
+    // Samichlaus mit Schatten
     const px = sx(santa.x, 0);
     const shadowK = Math.max(0.4, 1 - santa.h / 3);
     ctx.fillStyle = "rgba(19,31,57,.22)";
@@ -518,7 +518,7 @@ const BEST_KEY = "amcm-ideen-sprint-best";
       ctx.restore();
     }
 
-    // Objekte vor dem Weihnachtsmann (schon vorbei)
+    // Objekte vor dem Samichlaus (schon vorbei)
     sorted.forEach(o => { if (o.z < 0) drawObject(o); });
 
     // Hinweis in den ersten Sekunden
@@ -664,9 +664,9 @@ const BEST_KEY = "amcm-ideen-sprint-best";
   $("#btn-resume").addEventListener("click", resume);
 
   // Handy quer gedreht: Spiel anhalten (der Hinweis aus drehen.js liegt dann darüber)
-  const landscape = window.matchMedia("(orientation: landscape) and (max-height: 500px) and (pointer: coarse)");
-  const onTurn = () => { if (landscape.matches) pause(); };
-  if (landscape.addEventListener) landscape.addEventListener("change", onTurn); else if (landscape.addListener) landscape.addListener(onTurn);
+  // gleiche Regel wie drehen.js: Klasse "is-quer" auf <html>
+  const onTurn = () => { if (document.documentElement.classList.contains("is-quer")) pause(); };
+  new MutationObserver(onTurn).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
 
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) { pause(); stopLoop(); snow && snow.stop(); }

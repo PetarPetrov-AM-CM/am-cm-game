@@ -7,7 +7,7 @@
   'use strict';
 
   var TEXTS = {
-    title: 'Bitte dreh dein Handy',
+    title: 'Bitte drehen Sie Ihr Handy',
     text: 'Die Weihnachtskarte und die Spiele sind fürs Hochformat gemacht.'
   };
 
@@ -32,6 +32,30 @@
     box.appendChild(p);
     document.body.appendChild(box);
   }
+
+  /* Liegt das GERÄT quer? Gefragt wird die Lage des Bildschirms, nicht die
+     Fenstergrösse: Eine offene Tastatur (Android) macht das Fenster flach,
+     das Handy ist aber hochkant. Nur auf Touch-Geräten (Handys/Tablets). */
+  var touch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+  function isQuer() {
+    if (!touch) return false;
+    var o = screen.orientation && screen.orientation.type;
+    var quer;
+    if (o) quer = o.indexOf('landscape') === 0;
+    else if (typeof window.orientation === 'number') quer = Math.abs(window.orientation) === 90;
+    else return false;
+    // Nur kleine Bildschirme (Handys); Tablets quer sind ok
+    var kurz = Math.min(screen.width, screen.height);
+    // und das Fenster muss auch breiter als hoch sein (beide Angaben müssen passen)
+    return quer && kurz <= 500 && window.innerWidth > window.innerHeight;
+  }
+  function check() {
+    document.documentElement.classList.toggle('is-quer', isQuer());
+  }
+  check();
+  if (screen.orientation && screen.orientation.addEventListener) screen.orientation.addEventListener('change', check);
+  window.addEventListener('orientationchange', function () { setTimeout(check, 50); check(); });
+  window.addEventListener('resize', check);
 
   if (document.body) add();
   else document.addEventListener('DOMContentLoaded', add);

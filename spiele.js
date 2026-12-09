@@ -1,15 +1,15 @@
 /* spiele.js – Spielauswahl: Texte, Bestwerte, Schnee */
 
-/* ---------- TEXTE (du-Form, ss statt ß) ---------- */
+/* ---------- TEXTE (Sie-Form, ss statt ß) ---------- */
 const TEXTS = {
   eyebrow: "Weihnachten 2026",
-  title: "Wähle dein Spiel",
+  title: "Wählen Sie Ihr Spiel",
   lead: "Zwei kleine Geschenke, beide in wenigen Minuten gespielt.",
   brainTitle: "Prompt Brain Game",
   brainText: "Ein Denkspiel über gute KI-Prompts. Ein frecher Teufel ist Spielleiter.",
   brainMeta: "3 Runden · ca. 3 Min.",
   runTitle: "Ideen-Sprint",
-  runText: "Lauf mit dem Weihnachtsmann durch die Nacht und sammle Ideen für 2027.",
+  runText: "Laufen Sie mit dem Samichlaus durch die Nacht und sammeln Sie Ideen für 2027.",
   runMeta: "Wischen & springen · 1–2 Min.",
   bestLabel: "Bestwert",
   back: "Zurück zur Karte",

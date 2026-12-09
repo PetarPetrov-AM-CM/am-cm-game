@@ -25,7 +25,7 @@ const GAME = {
   /* ---------- TITEL NACH PUNKTZAHL (von oben nach unten geprüft) ------ */
   titles: [
     { min: 75, title: "Prompt-Meister",  devil: "Ich gebe mich geschlagen. Für dieses Jahr." },
-    { min: 40, title: "Prompt-Profi",    devil: "Du machst mir das Leben schwer. Fast schon unhöflich." },
+    { min: 40, title: "Prompt-Profi",    devil: "Sie machen mir das Leben schwer. Fast schon unhöflich." },
     { min: 0,  title: "Prompt-Lehrling", devil: "Jeder Meister hat einmal vage angefangen. Ich freue mich auf die Revanche." }
   ],
 
@@ -51,21 +51,21 @@ const GAME = {
       ["Ton", "Freundlich und klar, ohne Fachjargon."],
       ["Länge", "Maximal 100 Wörter."]
     ],
-    hint: "Tipp: Mach einen Screenshot und leg ihn beim nächsten Prompt daneben."
+    hint: "Tipp: Machen Sie einen Screenshot und legen Sie ihn beim nächsten Prompt daneben."
   },
 
   /* ---------- ALLGEMEINE TEXTE ---------------------------------------- */
   texts: {
     eyebrow: "Weihnachten 2026",   // Firmenname steht bereits im Logo oben
-    intro: "Drei kurze Runden, ein frecher Teufel als Spielleiter – und danach schreibst du bessere Prompts, ohne es gemerkt zu haben.",
-    nameLabel: "Dein Nickname",
+    intro: "Drei kurze Runden, ein frecher Teufel als Spielleiter – und danach schreiben Sie bessere Prompts, ohne es gemerkt zu haben.",
+    nameLabel: "Ihr Nickname",
     namePlaceholder: "z. B. Glühwein-Guru",
     defaultName: "Gast",
     start: "Spiel starten",
-    leaderboardTitle: "Deine Bestwerte",
-    leaderboardHint: "Deine Ergebnisse bleiben nur auf diesem Gerät. Wir sehen sie nicht.",
-    leaderboardEmpty: "Noch keine Runde gespielt. Dein erster Bestwert wartet.",
-    closing: "Frohe Weihnachten und danke für die Zusammenarbeit, dein AM Consulting & Management Team",
+    leaderboardTitle: "Ihre Bestwerte",
+    leaderboardHint: "Ihre Ergebnisse bleiben nur auf diesem Gerät. Wir sehen sie nicht.",
+    leaderboardEmpty: "Noch keine Runde gespielt. Ihr erster Bestwert wartet.",
+    closing: "Frohe Festtage und danke für die Zusammenarbeit, Ihr AM Consulting & Management Team",
     again: "Erneut spielen",
     toStart: "Zum Start",
     toMenu: "Zur Spielauswahl",
@@ -74,13 +74,13 @@ const GAME = {
 
   /* ---------- TEUFEL-KOMMENTARE ({n} = aktuelle Serie) ---------------- */
   devil: {
-    welcome: "Hallo. Ich bin heute dein Spielleiter. Keine Sorge – ich beisse nur bei vagen Prompts.",
+    welcome: "Hallo. Ich bin heute Ihr Spielleiter. Keine Sorge – ich beisse nur bei vagen Prompts.",
     correct: [
       "Verflixt. Richtig.",
       "Treffer. Ich notiere mir das – mit Groll.",
       "Korrekt. Das ärgert mich mehr, als ich zugebe.",
-      "Hm. Du bist gefährlich gut.",
-      "Richtig. Hast du das geübt?"
+      "Hm. Sie sind gefährlich gut.",
+      "Richtig. Haben Sie das geübt?"
     ],
     wrong: [
       "Wunderbar daneben. Ich reibe mir die Hände.",
@@ -96,7 +96,7 @@ const GAME = {
     ],
     streak: [
       "Serie ×{n}. Langsam werde ich nervös.",
-      "×{n} in Folge. Wer hat dich eingeladen?",
+      "×{n} in Folge. Wer hat Sie eingeladen?",
       "Schon wieder richtig. ×{n}. Ich brauche einen Glühwein."
     ],
     roundGood: "Unverschämt gut. Ich muss meine Taktik überdenken.",
@@ -107,15 +107,15 @@ const GAME = {
   /* ---------- RUNDEN-INTROS ------------------------------------------- */
   rounds: [
     { title: "Was fehlt?",
-      text: "Lies den Prompt und tippe darunter an, welches Element fehlt: Rolle, Ziel, Zielgruppe, Ton oder Länge. Wer schnell ist, holt Bonuspunkte.",
+      text: "Lesen Sie den Prompt und tippen Sie darunter an, welches Element fehlt: Rolle, Ziel, Zielgruppe, Ton oder Länge. Wer schnell ist, holt Bonuspunkte.",
       devil: "Ein guter Prompt ist wie ein gutes Geschenk: Was nicht drin ist, fehlt.",
-      go: "Lies genau. Irgendwo fehlt etwas." },
+      go: "Lesen Sie genau. Irgendwo fehlt etwas." },
     { title: "Gut oder schlecht?",
-      text: "Sechs Prompts, je bis zu 30 Sekunden. Tippe „Klar“ oder „Unklar“. Wer schnell ist, holt Bonuspunkte – und mehrere richtige Antworten in Folge geben einen Serien-Bonus.",
-      devil: "Unklare Prompts sind mein Lieblingsessen. Lass mich hungern.",
+      text: "Sechs Prompts, je bis zu 30 Sekunden. Tippen Sie „Klar“ oder „Schwammig“. Wer schnell ist, holt Bonuspunkte – und mehrere richtige Antworten in Folge geben einen Serien-Bonus.",
+      devil: "Schwammige Prompts sind mein Lieblingsessen. Lassen Sie mich hungern.",
       go: "Schnell sein lohnt sich. Ich zähle mit." },
     { title: "Teufel im Detail",
-      text: "In jedem Prompt sind vier Wörter golden markiert. Eines davon ist zu ungenau, sodass die KI raten muss. Tippe es an und bestätige – 30 Sekunden, ein Versuch.",
+      text: "In jedem Prompt sind vier Wörter golden markiert. Eines davon ist zu ungenau, sodass die KI raten muss. Tippen Sie es an und bestätigen Sie – 30 Sekunden, ein Versuch.",
       example: { before: "Schreib Frau Huber, dass wir die Offerte", word: "bald", after: "zustellen.", better: "bis Freitag" },
       devil: "Endlich meine Runde. Ich wohne in genau solchen Wörtern.",
       go: "Eines der markierten Wörter lässt die KI raten. Welches?" }
@@ -189,7 +189,7 @@ const GAME = {
      clear: true = klarer Prompt, false = vager Prompt. why = kurze Begründung.
      Es wird je zur Hälfte aus klaren und vagen Prompts gezogen.        */
   round2: {
-    labels: { clear: "Klar", vague: "Unklar" },   // Beschriftung der zwei Buttons
+    labels: { clear: "Klar", vague: "Schwammig" },   // Beschriftung der zwei Buttons
     prompts: [
       { clear: true,  text: "Fasse den Quartalsbericht in 5 Stichpunkten für den Verwaltungsrat zusammen, Fokus auf Risiken.",
         why: "Länge, Publikum und Fokus sind definiert." },
@@ -214,7 +214,7 @@ const GAME = {
       { clear: false, text: "Optimiere die Präsentation für das Meeting nächste Woche.",
         why: "Optimieren wofür – kürzer, überzeugender, schöner?" },
       { clear: false, text: "Fasse das Dokument zusammen, nicht zu lang und mit den wichtigen Punkten.",
-        why: "„Nicht zu lang“ und „wichtig“ – die KI entscheidet, du hoffst." }
+        why: "„Nicht zu lang“ und „wichtig“ – die KI entscheidet, Sie hoffen." }
     ]
   },
 
@@ -239,7 +239,7 @@ const GAME = {
         why: "Am günstigsten, am schnellsten, am zuverlässigsten? Ohne Kriterium würfelt die KI." },
       { text: "Erinnere Herrn Brunner per E-Mail an die Rechnung Nr. 2048 über CHF 3'400 und nenne die üblichen Konditionen.",
         word: "üblichen", decoys: ["E-Mail", "Rechnung", "Konditionen"],
-        why: "Die KI kennt deine Konditionen nicht. Besser: „zahlbar innert 30 Tagen netto“." },
+        why: "Die KI kennt Ihre Konditionen nicht. Besser: „zahlbar innert 30 Tagen netto“." },
       { text: "Bereite für die Verwaltungsratssitzung vom 9. Januar eine Präsentation mit einigen Folien zum Budget 2027 vor.",
         word: "einigen", decoys: ["Verwaltungsratssitzung", "Präsentation", "Budget"],
         why: "Drei Folien oder dreissig? Besser: „mit 6 Folien“." }
@@ -388,7 +388,7 @@ async function saveScore(name, score){
       stage(h("div", { class: "card prompt compact" }, p.parts.map(x => x[1]).join(" ")),
             h("p", { class: "question small", text: "Welches Element fehlt?" }),
             h("div", { class: "options compact" }, opts));
-      say(pick(["Na? Was fehlt?", "Ich warte. Geduldig. Fast.", "Lies genau – aber zügig."]));
+      say(pick(["Na? Was fehlt?", "Ich warte. Geduldig. Fast.", "Lesen Sie genau – aber zügig."]));
       startTimer(cfg.windowMs, null, true); // weicher Balken: zeigt nur den Tempo-Bonus
 
       function resolve(choice){
@@ -404,7 +404,7 @@ async function saveScore(name, score){
           h("span", { class: "missing", text: "+ " + p.missing + " fehlt" }));
         const nextBtn = h("button", { class: "btn primary", type: "button", onclick: () => { i++; next(); } },
                 i + 1 < list.length ? "Nächster Prompt" : "Zur Auswertung");
-        stage(h("p", { class: "eyebrow", text: ok ? "Richtig" : `Deine Wahl: ${choice}` }),
+        stage(h("p", { class: "eyebrow", text: ok ? "Richtig" : `Ihre Wahl: ${choice}` }),
               annotated,
               h("p", { class: "verdict show" + (ok ? "" : " badv") }, h("strong", { text: `Es fehlte: ${p.missing}. ` }), p.why),
               nextBtn);
@@ -442,7 +442,7 @@ async function saveScore(name, score){
               h("span", { class: "streak" + (streak >= 2 ? " on" : ""), text: streak >= 2 ? `Serie ×${streak}` : "" })),
             card, h("div", { class: "choices" }, bV, bK), verdict);
 
-      function resolve(choice){ // true = Klar, false = Unklar, null = Zeit um
+      function resolve(choice){ // true = Klar, false = Schwammig, null = Zeit um
         if (answered) return; answered = true;
         const t = timer.stop();
         bV.disabled = bK.disabled = true;
@@ -503,7 +503,7 @@ async function saveScore(name, score){
       });
       const confirm = h("button", { class: "btn primary", type: "button", disabled: "", onclick: () => resolve(chosen) }, "Wort auswählen");
       const after = h("div", { class: "after" }, confirm);
-      stage(h("p", { class: "eyebrow", text: "Tippe ein markiertes Wort an" }),
+      stage(h("p", { class: "eyebrow", text: "Tippen Sie ein markiertes Wort an" }),
             h("p", { class: "question small", text: "Welches Wort ist zu ungenau?" }),
             card, after);
 

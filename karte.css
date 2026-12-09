@@ -19,7 +19,7 @@
   --radius-env: 10px;
 
   /* --- Zeiten --- */
-  --t-intro: 3.6s;    /* Flug des Weihnachtsmanns (länger = langsamer) */
+  --t-intro: 3.6s;    /* Flug des Samichlaus (länger = langsamer) */
   --intro-line-lift: 160px;  /* Höhe der Intro-Texte über dem unteren Rand der Daumenzone */
   --t-drop:  1.2s;    /* Fall des Umschlags */
   --t-line1: 2.1s;    /* 1. Textzeile im Intro: sichtbar inkl. Ein-/Ausblenden */
@@ -446,6 +446,11 @@ body { position: fixed; inset: 0; }
   background: linear-gradient(180deg, var(--envelope-flap) 0%, var(--envelope) 100%);
 }
 .flap__face--back {
+  /* Innenseite der Klappe: eigene Drehung um 180° spiegelt sie. Darum ist das
+     Dreieck hier umgekehrt (Spitze oben), damit die offene Klappe wie ein echter
+     Umschlag mit der Spitze NACH OBEN zeigt. */
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  border-radius: 0 0 var(--radius-env) var(--radius-env);
   transform: rotateX(180deg);
   background:
     repeating-linear-gradient(45deg, rgba(176, 143, 100, .2) 0 1.5px, transparent 1.5px 11px),
