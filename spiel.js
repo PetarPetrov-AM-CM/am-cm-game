@@ -56,7 +56,7 @@ const GAME = {
 
   /* ---------- ALLGEMEINE TEXTE ---------------------------------------- */
   texts: {
-    eyebrow: "Weihnachten 2026",   // Firmenname steht bereits im Logo oben
+    eyebrow: "Ihr KI-Check",   // Firmenname steht bereits im Logo oben
     intro: "Drei kurze Runden, ein frecher Teufel als Spielleiter – und danach schreiben Sie bessere Prompts, ohne es gemerkt zu haben.",
     nameLabel: "Ihr Nickname",
     namePlaceholder: "z. B. Glühwein-Guru",

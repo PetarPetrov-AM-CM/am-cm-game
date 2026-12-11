@@ -8,7 +8,7 @@
 
 /* ---------- TEXTE (Sie-Form, ss statt ß) ---------- */
 const TEXTS = {
-  eyebrow: "Weihnachten 2026",
+  eyebrow: "Bereit für 2027?",
   titleA: "Ideen-",
   titleB: "Sprint",
   intro: "Der Samichlaus hat noch einen Auftrag: Sammeln Sie unterwegs alles, was ein gutes neues Jahr braucht.",
@@ -26,6 +26,8 @@ const TEXTS = {
   back: "Zur Spielauswahl",
   jumpOver: "überspringen",
   dodge: "ausweichen",
+  groupGood: "Einsammeln",
+  groupBad: "Nicht berühren",
   canvasLabel: "Spielfeld: Der Samichlaus läuft auf drei Spuren in die Tiefe."
 };
 
@@ -584,18 +586,33 @@ const BEST_KEY = "amcm-ideen-sprint-best";
   }
   function buildLegend() {
     const ul = $("#legend"); ul.innerHTML = "";
+    // Zwei klar getrennte Gruppen: grün = einsammeln, rot = nicht berühren
+    const head = (text, bad) => {
+      const li = document.createElement("li");
+      li.className = "legend__head" + (bad ? " bad" : " good");
+      const mark = document.createElement("span"); mark.className = "legend__mark"; mark.textContent = bad ? "✕" : "✓";
+      li.append(mark, document.createTextNode(text)); ul.append(li);
+    };
     const entry = (canvasEl, title, sub, bad) => {
-      const li = document.createElement("li"); if (bad) li.className = "bad";
+      const li = document.createElement("li"); li.className = bad ? "bad" : "good";
       li.append(canvasEl);
       const t = document.createElement("span");
       const b = document.createElement("b"); b.textContent = title;
       const s = document.createElement("small"); s.textContent = sub;
-      t.append(b, s); li.append(t); ul.append(li);
+      t.append(b, s); li.append(t);
+      const mark = document.createElement("span"); mark.className = "legend__badge"; mark.textContent = bad ? "✕" : "✓";
+      mark.setAttribute("aria-hidden", "true");
+      li.append(mark); ul.append(li);
     };
+    head(TEXTS.groupGood, false);
     Object.entries(ITEMS).forEach(([k, v]) => entry(iconCanvas(g => drawItemShape(g, k), 34), v.label, `+${v.points}`, false));
     Object.entries(OBSTACLES).forEach(([k, v]) => entry(
       iconCanvas(g => { g.translate(0, 16); const bh = v.tall ? 34 : 24; drawObstacleShape(g, k, v.tall ? 22 : 28, bh); }, 34),
       v.label, v.tall ? TEXTS.dodge : TEXTS.jumpOver, true));
+    // Überschrift "Nicht berühren" vor das erste Hindernis setzen
+    const firstBad = ul.querySelector("li.bad:not(.legend__head)");
+    head(TEXTS.groupBad, true);
+    ul.insertBefore(ul.lastChild, firstBad);
   }
   function showBest(el) {
     const b = readBest();

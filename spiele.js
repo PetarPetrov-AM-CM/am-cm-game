@@ -2,7 +2,7 @@
 
 /* ---------- TEXTE (Sie-Form, ss statt ß) ---------- */
 const TEXTS = {
-  eyebrow: "Weihnachten 2026",
+  eyebrow: "Ihr Geschenk",
   title: "Wählen Sie Ihr Spiel",
   lead: "Zwei kleine Geschenke, beide in wenigen Minuten gespielt.",
   brainTitle: "Prompt Brain Game",
