@@ -931,3 +931,15 @@ body { position: fixed; inset: 0; }
   .float, .hint__arrow, .star { animation: none; }
   .play { transform: none; }
 }
+
+/* ---------- Vor dem Start: kein kurzes Aufblitzen ----------
+   Beim Laden steht der Umschlag schon im HTML, das Skript startet das Intro aber
+   erst einen Moment später. Bis dahin bleibt der Umschlag unsichtbar. karte.js
+   entfernt die Klasse "vor-start". Sicherheitsnetz: läuft das Skript nicht,
+   erscheint der Umschlag nach 2 Sekunden trotzdem. */
+.vor-start .scene,
+.vor-start .hint {
+  opacity: 0;
+  animation: vor-start-zeigen 0s linear 2s forwards;
+}
+@keyframes vor-start-zeigen { to { opacity: 1; } }

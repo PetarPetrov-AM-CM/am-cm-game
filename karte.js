@@ -517,4 +517,6 @@ var IMAGES = {
   snow.start();
   if (shouldPlayIntro()) startIntro();
   else setState('closed');
+  /* Ab jetzt darf der Umschlag sichtbar sein (siehe .vor-start in karte.css) */
+  app.classList.remove('vor-start');
 })();
