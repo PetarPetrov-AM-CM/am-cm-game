@@ -715,12 +715,4 @@ const BEST_KEY = "amcm-ideen-sprint-best";
   showBest($("#best-start"));
   treeImg.onload = () => buildLegend();
   startLoop();
-
-  // nur für automatische Tests
-  window.__ideenSprint = {
-    get state() { return state; }, get score() { return score; }, get lives() { return lives; },
-    get speed() { return speed; }, get lane() { return santa.lane; },
-    get ahead() { return objects.filter(o => o.z > 0).map(o => ({ k: o.kind, t: o.type, lane: o.lane, z: o.z, h: o.h })); },
-    move, jump
-  };
 })();

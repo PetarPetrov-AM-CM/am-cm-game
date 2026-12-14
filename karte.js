@@ -44,9 +44,11 @@ var TEXTS = {
   hintClose:    'Tippen Sie auf die Karte, um sie wieder zu schliessen.',
 
   /* Footer */
-  footerNote:   'Kein Tracking · Keine Anmeldung',
+  footerNote:   'Kein Tracking',
   footerSep:    ' · ',
   footerLink:   'am-cm.ch',
+  footerImpressum:  'Impressum',
+  footerDatenschutz: 'Datenschutz',
 
   /* Screenreader */
   ariaOpen:     'Weihnachtskarte öffnen',
@@ -401,8 +403,13 @@ var IMAGES = {
     }
   });
 
-  /* Sicherheitsnetz gegen Scrollen und Pull-to-Refresh */
-  document.addEventListener('touchmove', function (e) { e.preventDefault(); }, { passive: false });
+  /* Gegen Wackeln und Pull-to-Refresh: Wischen sperren, aber NUR wenn die Seite
+     ganz auf den Bildschirm passt. Ist sie auf einem sehr kleinen Handy höher als
+     der Bildschirm, darf normal gescrollt werden. */
+  document.addEventListener('touchmove', function (e) {
+    var root = document.scrollingElement || document.documentElement;
+    if (root.scrollHeight <= window.innerHeight + 1) e.preventDefault();
+  }, { passive: false });
 
   /* Link zum Spiel nur aktiv, wenn die Karte ganz offen ist */
   playLink.addEventListener('click', function (e) {
