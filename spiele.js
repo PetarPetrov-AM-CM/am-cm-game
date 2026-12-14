@@ -2,17 +2,15 @@
 
 /* ---------- TEXTE (Sie-Form, ss statt ß) ---------- */
 const TEXTS = {
-  eyebrow: "Ihr Geschenk",
   title: "Wählen Sie Ihr Spiel",
-  lead: "Zwei kleine Geschenke, beide in wenigen Minuten gespielt.",
   brainTitle: "Prompt Brain Game",
   brainText: "Ein Denkspiel über gute KI-Prompts. Ein frecher Teufel ist Spielleiter.",
   brainMeta: "3 Runden · ca. 3 Min.",
   runTitle: "Ideen-Sprint",
   runText: "Laufen Sie mit dem Samichlaus durch die Nacht und sammeln Sie Ideen für 2027.",
-  runMeta: "Wischen & springen · 1–2 Min.",
+  runMeta: "Jump & Run · ca. 2 Min.",
   bestLabel: "Bestwert",
-  back: "Zurück zur Karte",
+  back: "Zurück",
   footer: "Kein Tracking · Keine Anmeldung"
 };
 

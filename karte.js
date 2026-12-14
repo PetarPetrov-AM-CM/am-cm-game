@@ -28,7 +28,6 @@ var TEXTS = {
   topText2:     'Gemeinsam mit Ihnen durften wir Neues anstossen, Bewährtes weiterentwickeln und Lösungen schaffen, die über den Tag hinaus Bestand haben.',
 
   /* Sprechblase der Teufelsmütze */
-  bubble:       'Der Samichlaus hat Feierabend.\nAb hier übernehme ich.',   /* \n = neue Zeile */
 
   /* Untere Innenseite */
   quoteIntro:   'Seneca schrieb einst:',
@@ -39,8 +38,8 @@ var TEXTS = {
   signName:     'AM Consulting & Management Team',
 
   /* Daumenzone unter der offenen Karte */
-  playTitle:    'Ihr Geschenk: zwei kleine Spiele',
-  playSub:      'Ein Denkspiel über gute KI-Prompts und ein Lauf durch die Weihnachtsnacht. Ohne Anmeldung.',
+  playTitle:    'Zum Abschluss des Jahres noch zwei Spiele',
+  playSub:      'Ein Denkspiel über gute KI-Prompts und ein Lauf durch die Weihnachtsnacht.',
   playButton:   'Jetzt spielen',
   hintClose:    'Tippen Sie auf die Karte, um sie wieder zu schliessen.',
 

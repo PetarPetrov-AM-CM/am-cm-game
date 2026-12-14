@@ -697,7 +697,7 @@ body { position: fixed; inset: 0; }
 .letter__sign strong { font-weight: 700; white-space: nowrap; }   /* Firmenname immer auf einer Zeile */
 
 /* Teufelsmütze mit Sprechblase: eine kompakte Zeile unter dem Text */
-.letter--top { justify-content: flex-start; }
+.letter--top { justify-content: center; }   /* ohne Mütze: Text mittig auf der oberen Seite */
 .letter--top    { padding-top: calc(var(--card-w) * .05);    padding-bottom: calc(var(--card-w) * .025); }   /* gleicher, ruhiger Abstand zum Kartenrand */
 .letter--bottom { padding-bottom: calc(var(--card-w) * .05); padding-top: calc(var(--card-w) * .025); }    /* Text sitzt am oberen Kartenrand: oben und unten gleicher Abstand zum Rand */
 .mascot {

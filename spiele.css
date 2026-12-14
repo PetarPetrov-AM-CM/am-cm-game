@@ -38,7 +38,7 @@ h1 {
   font-size: clamp(2.1rem, 9.5vw, 2.6rem);
   line-height: 1.08;
   letter-spacing: -.01em;
-  margin: .35rem 0 .5rem;
+  margin: .35rem 0 1.1rem;
 }
 .lead { color: var(--muted); font-size: 1rem; margin-bottom: 22px; }
 
